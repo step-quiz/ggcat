@@ -17,7 +17,7 @@
       "parts": [
         {
           "h2": "Objectiu",
-          "body": "<p>Les semirectes <strong>f</strong> i <strong>g</strong> surten de l'origen O: f segueix l'eix X i g segueix la recta y = x. Formen un angle de 45°. Construeix la <strong>bisectriu</strong> d'aquest angle.</p>"
+          "body": "<p>Les semirectes <strong>f</strong> i <strong>g</strong> surten de l'origen O: f segueix l'eix X i g segueix la recta y = x. Formen un angle de 45°. Construeix la <strong>bisectriu</strong> d'aquest angle.</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a href=\"https://compas.step-quiz.net/#E5\">repte «Bisectriu» de Regle i compàs</a>.</p>"
         },
         {
           "h2": "Widget",

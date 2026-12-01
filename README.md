@@ -16,6 +16,10 @@ Obre `index.html` al navegador. Des d'allà pots accedir a:
 Cal connexió a internet per carregar GeoGebra des del CDN (`geogebra.org`). Si no s'hi pot connectar, cada
 widget ho diu (amb un botó per tornar a carregar la pàgina) en lloc de quedar-se a «carregant…».
 
+## Regle i compàs
+
+Set reptes tenen el mateix tema que un repte de [Regle i compàs](https://compas.step-quiz.net) (1A, 3C, 4B, 5A, 5C, 6A i 7A). Aquí es fan amb les eines de GeoGebra; allà, només amb regle i compàs, sense eines fetes. Cada un d'aquests reptes acaba l'objectiu amb un enllaç al de Regle i compàs, i Regle i compàs hi enllaça a la tornada (vegeu `REPTES_SPECIFICATION.md`, secció 5).
+
 ## Estructura
 
 ```

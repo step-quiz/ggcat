@@ -17,7 +17,7 @@
       "parts": [
         {
           "h2": "Objectiu",
-          "body": "<p>La recta <strong>f</strong> i el punt <strong>P = (3, 4)</strong> ja estan construïts. Crea la <strong>recta perpendicular a f</strong> que passi per P. Marca el <strong>punt d'intersecció</strong> entre f i la perpendicular (el \"peu\" de la perpendicular).</p>"
+          "body": "<p>La recta <strong>f</strong> i el punt <strong>P = (3, 4)</strong> ja estan construïts. Crea la <strong>recta perpendicular a f</strong> que passi per P. Marca el <strong>punt d'intersecció</strong> entre f i la perpendicular (el \"peu\" de la perpendicular).</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a href=\"https://compas.step-quiz.net/#E3\">repte «Perpendicular per un punt de la recta» de Regle i compàs</a>.</p>"
         },
         {
           "h2": "Widget",

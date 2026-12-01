@@ -17,7 +17,7 @@
       "parts": [
         {
           "h2": "Objectiu",
-          "body": "<p>El triangle ABC amb <strong>A = (0, 4)</strong>, <strong>B = (−3, 0)</strong> i <strong>C = (3, 0)</strong> ja està construït. Troba el <strong>circumcentre</strong> (el punt on es tallen les mediatrius) i dibuixa la <strong>circumferència circumscrita</strong>: la que passa pels tres vèrtexs.</p>"
+          "body": "<p>El triangle ABC amb <strong>A = (0, 4)</strong>, <strong>B = (−3, 0)</strong> i <strong>C = (3, 0)</strong> ja està construït. Troba el <strong>circumcentre</strong> (el punt on es tallen les mediatrius) i dibuixa la <strong>circumferència circumscrita</strong>: la que passa pels tres vèrtexs.</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a href=\"https://compas.step-quiz.net/#E9\">repte «Circumferència circumscrita» de Regle i compàs</a>.</p>"
         },
         {
           "h2": "Widget",
