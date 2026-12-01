@@ -17,7 +17,7 @@
       "parts": [
         {
           "h2": "Objectiu",
-          "body": "<p>La circumferència <strong>c</strong>, de centre l'origen O i radi 3, ja està construïda. Construeix un <strong>hexàgon regular inscrit</strong>: els sis vèrtexs han de ser sobre la circumferència.</p>"
+          "body": "<p>La circumferència <strong>c</strong>, de centre l'origen O i radi 3, ja està construïda. Construeix un <strong>hexàgon regular inscrit</strong>: els sis vèrtexs han de ser sobre la circumferència.</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a href=\"https://compas.step-quiz.net/#E8\">repte «Hexàgon regular» de Regle i compàs</a>.</p>"
         },
         {
           "h2": "Widget",

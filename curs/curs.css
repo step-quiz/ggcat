@@ -940,3 +940,12 @@ details.pista summary {
 }
 details.pista[open] summary { color: var(--text); margin-bottom: 8px; }
 details.pista p { color: var(--text); }
+
+/* Enllaç a un altre web de Step Quiz amb el mateix tema (Regle i compàs), al final de l'Objectiu */
+.altre-web {
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+}
+.altre-web a {
+  font-weight: 600;
+}

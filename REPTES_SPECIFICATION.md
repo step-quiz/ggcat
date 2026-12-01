@@ -142,6 +142,7 @@ Every challenge is `curs/repte-<id>.html`, generated from `tools/pages/repte-<id
 | `data-view` | `.geogebra` div | optional: `xmin xmax ymin ymax`, the region that must be visible at load and after «Reinicia» (since 2026-11-12). `curs/capitols.js` centres it and widens one axis so that both axes keep the same scale. GeoGebra's default view shows only y ∈ [−3.9, 3.9] (x ∈ [−10.6, 10.6]) in a challenge applet, so every cell whose initial construction or correct solution leaves that box has one (16 cells; they are listed in the cells' metadata) |
 | `data-height` | `.geogebra` div | always `440` |
 | Hint | `<details>` after the section | the *Hint* of the cell |
+| Link to Regle i compàs | last `<p class="altre-web">` of the *Objectiu* body (JSON) | only cells whose topic is also a challenge of `compas.step-quiz.net` (1a→E1, 5a→E2, 7a→E3, 6a→E5, 4b→E8, 3c→E9, 5c→E11): there it is done with ruler and compass only, without ready-made tools. Plain outbound link `https://compas.step-quiz.net/#E<n>` (since 2026-12-01) |
 | Navigation | `.chapter-nav` | section 4.3 |
 | Sidebar call | final `<script>` | `renderReptesSidebar('3b')` |
 

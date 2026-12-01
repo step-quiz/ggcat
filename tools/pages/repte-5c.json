@@ -17,7 +17,7 @@
       "parts": [
         {
           "h2": "Objectiu",
-          "body": "<p>El triangle rectangle ABC amb <strong>A = (6, 0)</strong>, <strong>B = (0, 4)</strong> i l'angle recte a <strong>C = (0, 0)</strong> ja està construït. Construeix les <strong>mediatrius</strong> de dos costats, marca el <strong>circumcentre</strong> i dibuixa la <strong>circumferència circumscrita</strong>. On cau el centre?</p>"
+          "body": "<p>El triangle rectangle ABC amb <strong>A = (6, 0)</strong>, <strong>B = (0, 4)</strong> i l'angle recte a <strong>C = (0, 0)</strong> ja està construït. Construeix les <strong>mediatrius</strong> de dos costats, marca el <strong>circumcentre</strong> i dibuixa la <strong>circumferència circumscrita</strong>. On cau el centre?</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a href=\"https://compas.step-quiz.net/#E11\">repte «Tangent des d’un punt de fora» de Regle i compàs</a>.</p>"
         },
         {
           "h2": "Widget",
