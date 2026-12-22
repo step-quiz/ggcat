@@ -971,6 +971,20 @@ function _executaExempleGlossari(api, linies, view) {
 initGlossariCurs();
 
 
+// ── Mode revisió (?revisio=1) ────────────────────────────
+// Per a professorat que prova el web: sota de cada activitat surten tres botons
+// (✓ ✗ ?). Tot és a revisio.js, que només es carrega si l'adreça porta el
+// paràmetre o si el mode ja és actiu en aquesta pestanya. index.html fa el mateix.
+(function() {
+  var actiu = /[?&]revisio=/.test(location.search);
+  try { actiu = actiu || sessionStorage.getItem('ggcat_revisio') === '1'; } catch (e) {}
+  if (!actiu) return;
+  var s = document.createElement('script');
+  s.src = 'revisio.js';
+  document.head.appendChild(s);
+})();
+
+
 // ── Exporta ──────────────────────────────────────────────
 window.injectCursLogo       = injectCursLogo;
 window.renderSidebar        = renderSidebar;

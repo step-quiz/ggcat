@@ -20,7 +20,7 @@ Never break these:
 - **Zero install.** Static HTML, CSS and JavaScript; no build step, no server. A page works by opening it in a browser with an internet connection (GeoGebra is loaded from `geogebra.org`; there is no offline mode and no Service Worker).
 - **Catalan** for every text the student sees.
 - **Name.** The site is called **Ggcat** since 2026-11-12 (it was GeoCat; the owner keeps the two colours on the landing page: «Gg» black, «cat» blue). The `localStorage` keys keep their old prefix (`geocat_progress`, `geocat_ultim_repte`, `geocat-theme`): renaming them would wipe every student's progress.
-- **Local progress only**: `localStorage['geocat_progress']` (plus two conveniences: `geocat_ultim_repte`, the last challenge visited, and `geocat-theme`). No accounts, no server, no student data in the repository.
+- **Local progress only**: `localStorage['geocat_progress']` (plus two conveniences: `geocat_ultim_repte`, the last challenge visited, and `geocat-theme`; in review mode only, block N, `ggcat_revisio_respostes` and `ggcat_revisio_avis`). No accounts, no server, no student data in the repository.
 - **Automatic feedback** ✓ / ✗ through the «Comprova» button.
 - **Validators live only in `curs/validators.js`** (map `VALIDATORS`, keyed by `goalId`). Never inline in HTML or JSON.
 - **Shared files are read-only here**: `LICENSE`, `LLICENCIA.md` and `curs/progress.js` come from `step-quiz-commons` and are overwritten daily.
@@ -71,6 +71,7 @@ Test results on 2026-11-12:
 | `node test-validators.js` | 210/210 (30 cells and 10 chapter exercises; every reason printed and well formed; the `cap-10-ex` slider cases) |
 | `node test-debug-tester-logic.js` | 213/213 |
 | `node test-glossari.js` | 553/553 |
+| `node test-revisio.js` (2026-12-22) | 208/208 |
 | `node --check` on every `.js` | all pass |
 | End-to-end (`curs/index.html?debug=1`, real GeoGebra, headless Chromium) | **50/50 green** (30 cells, 10 chapter exercises, 10 chapter demo checks) |
 | Hints typed by hand (the Catalan commands of each hint typed into the input bar, then «Comprova») | **30/30 ✓** |
@@ -99,7 +100,7 @@ Totals: 30 ✅. The grid is complete.
 
 ## 4. Work blocks
 
-Order: **0, A, B, C, D, E, F, G, H, I, J, K, L (all done)**.
+Order: **0, A, B, C, D, E, F, G, H, I, J, K, L, M, N (all done)**.
 
 ### Block 0 — Browser checks that gate the design
 
@@ -279,6 +280,18 @@ The owner asked for an exhaustive review: is the code clean and bug-free, do UI 
 - **M1** Every validator returns `true` or a short Catalan reason (spec 7.1), shown as «✗ Encara no és correcte. <reason>». Checks run in construction order and never give away a value to find. Pass conditions unchanged except B6 and P7. `test-validators.js` now requires exactly `true` for correct scenes and a well-formed reason (`esMotiu`) for the initial and wrong ones, and prints every reason: read them there.
 - **M3** Demo check in the debug tester («▶ Demostracions dels capítols», also part of «▶ Tots»): loads each chapter and reports, applet by applet, the commands GeoGebra rejected at load (`wrapper._ordresRebutjades`, filled by `curs/capitols.js`) and every named object (`nomDeLOrdre()`, unit-tested in `test-debug-tester-logic.js`) that does not exist or is undefined. It would have caught B1 and B2; it was checked against a deliberately broken copy of chapter 4. 10/10 chapters clean.
 - **M4** Removed: the `message` listener for `geocat-result` (it accepted messages from any local page and nothing sent them), the 12 unused strict `GV` helpers and `GV.eps`, and stale comments (georunner.js, «arquitectura §7.3»).
+
+### Block N — Review mode for teachers (done, 2026-12-22)
+
+The owner presents Ggcat at a GeoGebra congress, where about 20 teachers try the site for the first time. Request: a flag `?revisio=1` that leaves the site's behaviour untouched but lets the visitor mark each activity ✓ (likes it), ✗ (malfunction) or ? (wants to comment, free text); a button «Copia totes les respostes»; the teacher pastes the text into a Google Form the owner creates; an `analitzador-respostes.html` that reads the resulting sheet and draws conclusions.
+
+- **`curs/revisio.js`** (new, everything about the mode, CSS included). Loaded dynamically by the last lines of `curs/capitols.js` and by an inline script in `index.html`, only if the URL has `revisio=` or `sessionStorage.ggcat_revisio` is set. Without the flag no page requests it (checked: same DOM, requests and storage as before on all 42 pages, at 1366 and 390 px).
+- **Activity** = one applet: `cap-N-k` (k-th applet without `goalId` of chapter N, in page order), `cap-N-ex`, `repte-1a`; 83 in total. The strip is a sibling placed after `.geogebra-wrap`, never inside it: `_evitaFocusInicial` blurs any focus inside the wrapper.
+- **Copied text** (format 1, documented at the top of the file): header `GGCAT-REVISIO 1 | code | date | device | size | browser`, one line per activity `✓|✗|? | id | title | comment`, and `FI n` (line count, to detect a truncated paste). The code is random and per browser: no names. If the format changes, raise `FORMAT` and update the analyser.
+- **`FORMULARI_URL`** at the top of `curs/revisio.js` is empty until the owner creates the form; when set, the panel shows «Obre el formulari».
+- Links inside the site get `?revisio=1` at click time (new tabs keep the mode). Not active inside iframes (the debug tester). On phones the summary bar moves to the bottom.
+- **`tools/analitzador-respostes.html`** (new, one self-contained file, no network requests; never commit a real sheet: it may hold names). The pure part is the `nucli` script; `ACTIVITATS` there must match the pages (`test-revisio.js` prints the right list when it does not). Rules: ✗ from ≥ 2 teachers → «Arregla primer»; one ✗ → «Per confirmar»; < 3 opinions → nothing is concluded; ranking by the Wilson lower bound; group differences only when a permutation test over teachers (or activities) gives p < 0.05.
+- **Tests**: `node test-revisio.js` (208 checks). Not in `tests.yml` yet: workflows are edited by the owner on GitHub. Also run once with Playwright and a fake applet: 20 simulated teachers clicking the real buttons, their texts read back from .xlsx, .csv and pasted cells without a difference. **Not yet checked with the real GeoGebra applet or a real tablet.**
 
 ---
 

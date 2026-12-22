@@ -120,6 +120,16 @@ data-*>`) i la pista (`<details>`), i tradueix-ho a l'estructura de dalt. Despr�
 `--comprova` et dirà si el JSON reprodueix exactament la pàgina (no hi compten els espais ni la
 indentació de l'HTML, però sí qualsevol canvi de text, d'atributs o de codi).
 
+## `analitzador-respostes.html` — Conclusions del mode revisió
+
+Pàgina d'un sol fitxer, sense dependències: s'obre des del web o amb doble clic. Llegeix el full de càlcul del formulari
+de Google (.xlsx, .csv o cel·les enganxades) amb els textos que copien els professors en el mode revisió
+(`curs/revisio.js`; el format del text és al principi d'aquell fitxer) i en fa l'informe. Com es fa servir és al README de
+l'arrel.
+
+La llista `ACTIVITATS`, al bloc `nucli`, són les activitats del web: si es canvia un capítol o un repte,
+`node test-revisio.js` falla i escriu la llista que hi ha d'haver.
+
 ## `extreu-pagina.js` — De pàgina a JSON
 
 Fa el camí invers: llegeix un repte de `curs/` i n'escriu el JSON.

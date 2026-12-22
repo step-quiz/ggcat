@@ -37,13 +37,16 @@ curs/
   validators.js         Mapa goalId → funció validadora per a cada exercici
   glossari-data.js      Contingut HTML del glossari d'ordres
   debug-tester.js       Test end-to-end del botó «Comprova» (curs/index.html?debug=1)
+  revisio.js            Mode revisió per a professorat (?revisio=1): només es carrega en aquest mode
   edit.html             Editor de revisió del text dels capítols (vegeu més avall)
 tools/                  Generador de pàgines JSON → HTML i el seu invers (vegeu tools/README.md)
+  analitzador-respostes.html  Llegeix les respostes del mode revisió i en treu conclusions
 REPTES_SPECIFICATION.md Especificació dels reptes: graella de 10 temes × 3 nivells (30 reptes)
 TODO.md                 Pla de treball i tasques pendents
 GeoCat-30Reptes.docx    Esborrany original de la graella (obsolet: mana REPTES_SPECIFICATION.md)
 test-validators.js      Test Node dels validators amb una API de GeoGebra simulada
 test-debug-tester-logic.js  Test Node de la lògica de debug-tester.js
+test-revisio.js         Test Node del mode revisió i de l'analitzador de respostes
 ```
 
 ## Proves
@@ -64,6 +67,10 @@ test-debug-tester-logic.js  Test Node de la lògica de debug-tester.js
   al nom anglès que entén GeoGebra no deixa cap ordre sense traduir. Que GeoGebra accepti cada exemple
   es comprova al navegador: a la consola d'una pàgina del curs, `GLOSSARI_PROVA_TOTS(console.log)`.
   Resultat del 12/11/2026: 54 exemples, cap error.
+- `node test-revisio.js` — el mode revisió i l'analitzador de respostes: que les activitats de
+  l'analitzador siguin les de les pàgines, que el text copiat es torni a llegir igual (també si arriba
+  tallat o sense salts de línia), que es llegeixin fitxers .xlsx i .csv, i que les conclusions surtin com
+  toca en casos petits fets a mà.
 - **End-to-end al navegador:** obre `curs/index.html?debug=1`. En lloc de l'índex, es carrega
   `debug-tester.js`, que obre cada capítol i repte en un iframe, hi simula una solució
   correcta i una d'incorrecta, i comprova que «Comprova» digui ✓ i ✗. També carrega cada capítol i
@@ -83,6 +90,26 @@ un exemple fet expressament per a aquella paraula (`curs/glossari-exemples.js`):
 quadre que l'alumne pot editar, **▶ Executa** (o Ctrl+Enter), **↺ Exemple original** i un applet amb la
 vista algebraica, on es veuen els valors. Una proposta «Prova-ho» diu què canviar. GeoGebra només entén
 els noms anglesos de les ordres quan s'executen des del codi, i per això `GLOSSARI_ORDRES` les tradueix.
+
+## Mode revisió (`?revisio=1`)
+
+Per a professorat que prova el web, per exemple en un congrés. S'hi entra amb
+<https://ggcat.step-quiz.net/?revisio=1>. El web funciona igual, però sota de cada activitat (cada applet dels
+capítols i cada repte, 83 en total) hi ha tres botons: **✓ M'agrada**, **✗ No funciona bé** i **? Vull comentar**.
+Amb ✗ i amb ? s'hi pot escriure. A la capçalera (al mòbil, a baix) hi ha **Copia totes les respostes**: copia un
+text que el professor enganxa en un formulari de Google. El mode dura fins que es tanca la pestanya o es prem «Surt de
+la revisió»; les respostes es conserven al navegador. Tot és a `curs/revisio.js`, que sense el paràmetre ni es demana.
+
+**Preparar el formulari.** Crea un formulari de Google amb una pregunta de tipus **Paràgraf** («Enganxa aquí el text
+copiat») i, si vols saber qui respon, una altra de **Resposta curta** que es digui «Nom». Després, copia l'enllaç del
+formulari i posa'l a `FORMULARI_URL`, al principi de `curs/revisio.js`: així, en copiar, surt el botó «Obre el formulari».
+
+**Analitzar les respostes.** Baixa el full de càlcul del formulari (Fitxer → Baixa → Microsoft Excel) i obre'l a
+[`tools/analitzador-respostes.html`](https://ggcat.step-quiz.net/tools/analitzador-respostes). També val un .csv o enganxar-hi
+les cel·les. Diu què cal arreglar primer (✗ de dos professors o més), què cal confirmar, què agrada, quins temes es
+repeteixen i de què encara no es pot concloure res. **Copia l'informe** en fa un resum en text, amb codis en lloc de noms.
+Tot es fa a l'ordinador de qui l'obre: el fitxer no s'envia enlloc. **No pugis mai el full de respostes al repositori**:
+és públic, i el full pot portar noms.
 
 ## Editor de text (`curs/edit.html`)
 
@@ -118,7 +145,8 @@ s'ha de copiar aquí a mà.
 
 Es guarda localment al navegador (`localStorage`, clau `geocat_progress`). Cap dada s'envia a cap servidor.
 A més, el navegador recorda l'últim repte visitat (clau `geocat_ultim_repte`): l'enllaç «Reptes» de la
-capçalera i de la portada hi porta directament.
+capçalera i de la portada hi porta directament. El mode revisió desa les respostes del professor en una altra
+clau (`ggcat_revisio_respostes`) i no toca el progrés.
 
 <!-- atribucio-centre:inici -->
 
