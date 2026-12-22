@@ -38,3 +38,7 @@ jobs:
 
       - name: Exemples del glossari
         run: node test-glossari.js
+
+      - name: Totes les proves
+        run: |
+          for t in test-*.js; do node "$t" || exit 1; done
