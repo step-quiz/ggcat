@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>Cal retallar les quatre cantonades. Dibuixa una circumferència amb centre a cada cantonada que passi pel centre del quadrat, (0, 0). Cada circumferència talla dos costats; els vuit punts de tall són els vèrtexs de l'octàgon. Marca'ls amb «Intersecció» i uneix-los, per ordre, amb «Polígon». Drecera: n'hi ha prou amb els dos vèrtexs del costat de baix, PQ; amb «Polígon regular», fes-hi clic d'esquerra a dreta i indica 8 vèrtexs. Amb la barra d'entrada: <code>c1=Circumferència(P, (0,0))</code>, <code>c2=Circumferència(Q, (0,0))</code>, <code>E=Intersecció(c2, p)</code>, <code>F=Intersecció(c1, p)</code> i <code>Polígon(E, F, 8)</code> (<code>p</code> és el costat PQ).</p>",
+  "hint": [
+    "<p>Has de retallar igual les quatre cantonades del quadrat. Dibuixa una circumferència amb centre en una cantonada que passi pel centre del quadrat, (0, 0): on talla els costats?</p>",
+    "<p>Fes el mateix a les quatre cantonades amb l'eina «Circumferència donats el centre i un punt per on passa». Marca els vuit punts on tallen els costats amb l'eina «Intersecció» i uneix-los, per ordre, amb l'eina «Polígon».</p>",
+    "<p>Amb la barra d'entrada, n'hi ha prou amb els dos vèrtexs del costat de baix, que es diu <code>p</code>: <code>c1=Circumferència(P, (0,0))</code>, <code>c2=Circumferència(Q, (0,0))</code>, <code>E=Intersecció(c2, p)</code>, <code>F=Intersecció(c1, p)</code> i <code>Polígon(E, F, 8)</code>.</p>"
+  ],
   "perque": "<p>Cada vèrtex és a 2√2 d'una cantonada, que és mitja diagonal del quadrat. Així, els trossos que queden sobre els costats i els que tallen les cantonades fan el mateix: 4√2 − 4, uns 1,66.</p>"
 }

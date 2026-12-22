@@ -20,6 +20,10 @@
       }
     }
   ],
-  "hint": "<p>El segment AC és una diagonal del quadrat. L'altra diagonal fa la mateixa longitud, passa pel punt mig de AC i hi és perpendicular: és un tros de la mediatriu de AC. Els vèrtexs que falten són (5, 0) i (0, 5). Crea'ls i uneix els quatre punts, per ordre, amb «Polígon». Amb la barra d'entrada: <code>B=(5,0)</code>, <code>D=(0,5)</code> i <code>Polígon(A, B, C, D)</code>.</p>",
+  "hint": [
+    "<p>AC és una diagonal del quadrat. Com és l'altra diagonal: quant fa i per on talla AC?</p>",
+    "<p>L'altra diagonal és sobre la mediatriu de AC: dibuixa-la amb l'eina «Mediatriu». Els vèrtexs que falten hi són, tan lluny del centre com A i C. Crea'ls i uneix els quatre punts, per ordre, amb l'eina «Polígon».</p>",
+    "<p>Amb la barra d'entrada: <code>B=(5,0)</code>, <code>D=(0,5)</code> i <code>Polígon(A, B, C, D)</code>.</p>"
+  ],
   "perque": "<p>Les dues diagonals d'un quadrat fan el mateix, són perpendiculars i es tallen pel punt mig. Per això els vèrtexs que faltaven són sobre la mediatriu de AC, tan lluny del centre com A i C.</p>"
 }

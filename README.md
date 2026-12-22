@@ -47,7 +47,7 @@ test-*.js               Node tests, no dependencies
 - **«Comprova»**: reason when wrong; when right, link to the next page and, in challenges, «El perquè».
 - **Resume and share.** The construction of each exercise is saved while the student works and offered on return («Continua on eres»). «Copia l'enllaç» gives an address with the construction after `#c=`; nothing is sent to a server.
 - **«Reinicia»** asks for a second click when there is work.
-- **Hints** may have several steps, asked for one by one (theme 5 so far).
+- **Hints** may have several steps, always three, asked for one by one: a question, the tool, the commands.
 - **Menu**: Índex · Capítols · Reptes; the last two go to the last page visited.
 - **Glossary** in every header: each word opens an editable, runnable example.
 - **Links to [Regle i compàs](https://compas.step-quiz.net)** in the seven challenges with the same topic (1A→E1, 3C→E9, 4B→E8, 5A→E2, 5C→E11, 6A→E5, 7A→E4), in a new tab.

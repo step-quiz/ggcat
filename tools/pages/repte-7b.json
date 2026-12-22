@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>Amb l'eina «Recta perpendicular», traça la perpendicular a f que passa per O. Amb «Circumferència: Centre i Radi», dibuixa la circumferència de centre O i radi 2, i marca amb «Intersecció» els dos punts on talla la perpendicular: són a distància 2 de f, un a cada banda. Amb l'eina «Recta paral·lela», fes passar per cadascun una paral·lela a f. Amb la barra d'entrada: <code>p=Perpendicular(O, f)</code>, <code>k=Circumferència(O, 2)</code>, <code>P=Intersecció(p, k, 1)</code>, <code>Q=Intersecció(p, k, 2)</code>, <code>Recta(P, f)</code> i <code>Recta(Q, f)</code>.</p>",
+  "hint": [
+    "<p>La distància entre dues paral·leles es mesura sobre una perpendicular. Si tens la perpendicular a f que passa per O, com hi marques els dos punts que són a distància 2 de O?</p>",
+    "<p>Traça la perpendicular a f per O amb l'eina «Recta perpendicular». Dibuixa la circumferència de centre O i radi 2 amb l'eina «Circumferència: Centre i Radi», i marca on talla la perpendicular amb l'eina «Intersecció». Per cada un d'aquests dos punts, fes la paral·lela a f amb l'eina «Recta paral·lela».</p>",
+    "<p>Amb la barra d'entrada: <code>p=Perpendicular(O, f)</code>, <code>k=Circumferència(O, 2)</code>, <code>P=Intersecció(p, k, 1)</code>, <code>Q=Intersecció(p, k, 2)</code>, <code>Recta(P, f)</code> i <code>Recta(Q, f)</code>.</p>"
+  ],
   "perque": "<p>La distància entre dues paral·leles es mesura sobre una perpendicular i és la mateixa a tot arreu. Per això n'hi ha prou amb un punt a distància 2 a cada banda.</p>"
 }

@@ -2,7 +2,15 @@
 
 > For an AI assistant, and only when the reason behind an old decision matters: **nothing here is needed to work on the site.** Rules: `CLAUDE.md`. How it works: `HANDOUT.md`. What is closed and what is pending: `TODO.md`. The challenges: `REPTES_SPECIFICATION.md`.
 
-Each block is a finished round of work, described as it was on its date: names of files and functions may have changed since, and «spec section N» means the specification as it was before block O. Block O comes first, then the rest in order.
+Each block is a finished round of work, described as it was on its date: names of files and functions may have changed since, and «spec section N» means the specification as it was before block O. Blocks P and O come first, then the rest in order.
+
+### Block P — Last decisions of the second review (2026-12-22)
+
+The owner approved the three open items and accepted the 30 «El perquè» as they were, sentence by sentence.
+
+- **P1** chapter 1 is now «El pla i els punts» (before: «Benvingut a GeoGebra», heading «Ets a Ggcat: aprendràs GeoGebra»), because chapter 0 does the welcoming.
+- **P3** one «Prova-ho» in each of chapters 1, 2, 4, 6, 7, 8, 9 and 10; chapters 3 and 5 keep their two. One and no more, so that the student is not given too many options. The one in chapter 9 is the first in the `graphing` app.
+- **P6** the hints of the other 27 challenges have three steps too: a question, the tool, the commands. The commands are those of the previous hints.
 
 ### Block O — Second review: errors, first contact, resume and links, single source (2026-12-22)
 

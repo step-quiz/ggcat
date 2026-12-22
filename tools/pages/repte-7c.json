@@ -20,6 +20,10 @@
       }
     }
   ],
-  "hint": "<p>Amb l'eina «Recta perpendicular», fes clic al vèrtex C i al costat AB; després, al vèrtex A i al costat BC. Marca el punt de tall amb «Intersecció»: és l'ortocentre, (3, 2.5). Amb la barra d'entrada: <code>h=Perpendicular(C, c)</code>, <code>k=Perpendicular(A, a)</code> i <code>H=Intersecció(h, k)</code> (<code>c</code> és el costat AB i <code>a</code>, el costat BC). La tercera altura hi passa també.</p>",
+  "hint": [
+    "<p>Una altura surt d'un vèrtex i és perpendicular al costat oposat. Quin és el costat oposat a C? I a A?</p>",
+    "<p>Amb l'eina «Recta perpendicular», clica C i el costat AB. Després, clica A i el costat BC. Marca on es tallen les dues altures amb l'eina «Intersecció».</p>",
+    "<p>Amb la barra d'entrada: <code>h=Perpendicular(C, c)</code>, <code>k=Perpendicular(A, a)</code> i <code>H=Intersecció(h, k)</code>. El costat AB es diu <code>c</code> i el costat BC, <code>a</code>.</p>"
+  ],
   "perque": "<p>Les tres altures d'un triangle es tallen sempre en un punt. Aquí cau a dins perquè els tres angles són aguts; si n'hi hagués un d'obtús, cauria a fora.</p>"
 }

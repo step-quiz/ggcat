@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>Crea els punts <code>A=(0,0)</code> i <code>B=(4,0)</code>. Amb l'eina «Polígon regular», fes clic a A, després a B i indica 3 vèrtexs. Amb la barra d'entrada: <code>Polígon(A, B, 3)</code>.</p>",
+  "hint": [
+    "<p>Ja saps on són dos vèrtexs. Els tres costats han de fer el mateix: a quina distància de cada un ha de ser el tercer vèrtex?</p>",
+    "<p>Crea els punts (0, 0) i (4, 0). Després, amb l'eina «Polígon regular», clica'ls en aquest ordre i escriu-hi 3 vèrtexs.</p>",
+    "<p>Amb la barra d'entrada: <code>A=(0,0)</code>, <code>B=(4,0)</code> i <code>Polígon(A, B, 3)</code>.</p>"
+  ],
   "perque": "<p>El tercer vèrtex és a distància 4 dels altres dos: és on es tallen les dues circumferències de radi 4 amb centre a cada extrem. Amb els tres costats iguals, els tres angles també ho són: 180° : 3 = 60°.</p>"
 }

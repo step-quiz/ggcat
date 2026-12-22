@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>En un hexàgon regular inscrit, el costat fa el mateix que el radi. Posa un punt A sobre la circumferència, per exemple (3, 0). Dibuixa la circumferència de centre A que passa per O i marca on talla c: és el vèrtex següent, B. Amb «Polígon regular», fes clic a A i a B i indica 6 vèrtexs. Si l'hexàgon surt cap a fora, fes clic primer a B i després a A. Amb la barra d'entrada: <code>A=(3,0)</code>, <code>B=Rotació(A, 60°, O)</code> i <code>Polígon(A, B, 6)</code>.</p>",
+  "hint": [
+    "<p>En un hexàgon regular inscrit, el costat fa el mateix que el radi. Si poses un vèrtex A sobre la circumferència, a quina distància de A és el següent?</p>",
+    "<p>Posa A sobre c amb l'eina «Punt en un objecte». Amb l'eina «Circumferència donats el centre i un punt per on passa», clica A i després O. Marca on talla c amb l'eina «Intersecció»: és el vèrtex B. Amb l'eina «Polígon regular», clica A i B i escriu-hi 6 vèrtexs. Si l'hexàgon surt cap a fora, clica'ls al revés.</p>",
+    "<p>Amb la barra d'entrada: <code>A=(3,0)</code>, <code>B=Rotació(A, 60°, O)</code> i <code>Polígon(A, B, 6)</code>.</p>"
+  ],
   "perque": "<p>Si uneixes el centre amb els sis vèrtexs, surten sis triangles amb un angle de 360° : 6 = 60° i dos costats iguals al radi. Són equilàters: per això el costat de l'hexàgon fa el mateix que el radi.</p>"
 }

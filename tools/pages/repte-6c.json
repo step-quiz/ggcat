@@ -20,6 +20,10 @@
       }
     }
   ],
-  "hint": "<p>Troba l'incentre tallant dues bisectrius. Per saber el radi, traça la perpendicular al costat AB que passa per l'incentre i marca on talla AB: és el punt de tangència. Dibuixa la circumferència de centre l'incentre que passa per aquest punt. Amb la barra d'entrada: <code>m=Bisectriu(B, A, C)</code>, <code>n=Bisectriu(A, B, C)</code>, <code>I=Intersecció(m, n)</code>, <code>h=Perpendicular(I, c)</code>, <code>T=Intersecció(h, c)</code> i <code>Circumferència(I, T)</code> (<code>c</code> és el costat AB). Ha de sortir de centre (3, 2) i radi 2.</p>",
+  "hint": [
+    "<p>El centre és l'incentre, com al repte 6B. Et falta el radi: com es mesura la distància d'un punt a un costat?</p>",
+    "<p>Fes dues bisectrius i marca l'incentre. Traça la perpendicular a AB que hi passa amb l'eina «Recta perpendicular», i marca on talla AB amb l'eina «Intersecció». Amb l'eina «Circumferència donats el centre i un punt per on passa», clica l'incentre i després aquest punt.</p>",
+    "<p>Amb la barra d'entrada: <code>m=Bisectriu(B, A, C)</code>, <code>n=Bisectriu(A, B, C)</code>, <code>I=Intersecció(m, n)</code>, <code>h=Perpendicular(I, c)</code>, <code>T=Intersecció(h, c)</code> i <code>Circumferència(I, T)</code>. El costat AB es diu <code>c</code>.</p>"
+  ],
   "perque": "<p>L'incentre és a la mateixa distància dels tres costats, i aquesta distància és el radi. Es mesura en perpendicular, i per això la circumferència toca cada costat en un sol punt.</p>"
 }

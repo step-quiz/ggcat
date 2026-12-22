@@ -20,6 +20,10 @@
       }
     }
   ],
-  "hint": "<p>El centre d'una circumferència que passa per A i per B és a la mateixa distància de tots dos: és un punt de la mediatriu de AB, que aquí és l'eix Y. Tria'n un qualsevol, per exemple (0, 4), i amb l'eina «Circumferència donats el centre i un punt per on passa» fes clic al centre i després a A. Amb la barra d'entrada: <code>K=(0,4)</code> i <code>Circumferència(K, A)</code>. Hi ha infinites solucions.</p>",
+  "hint": [
+    "<p>El centre ha de ser a la mateixa distància de A que de B. Mira l'eix Y: quins dels seus punts ho compleixen?</p>",
+    "<p>Crea un punt sobre l'eix Y, per exemple (0, 4). Després, amb l'eina «Circumferència donats el centre i un punt per on passa», clica aquest punt i després A.</p>",
+    "<p>Amb la barra d'entrada: <code>K=(0,4)</code> i <code>Circumferència(K, A)</code>. Hi ha moltes solucions: qualsevol punt de l'eix Y pot ser el centre.</p>"
+  ],
   "perque": "<p>El centre ha de ser a la mateixa distància de A que de B, i els punts que ho compleixen formen la mediatriu de AB. Aquí la mediatriu és l'eix Y, i cada punt seu dona una circumferència diferent.</p>"
 }

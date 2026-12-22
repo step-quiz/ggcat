@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>Amb l'eina «Bisectriu», fes clic als punts A, O i B, per aquest ordre (el vèrtex al mig): <code>Bisectriu(A, O, B)</code>. La bisectriu parteix l'angle en dos angles de 22.5°.</p>",
+  "hint": [
+    "<p>La bisectriu parteix l'angle en dos angles iguals. Per quin punt ha de passar segur?</p>",
+    "<p>Amb l'eina «Bisectriu», clica A, O i B, per aquest ordre: el vèrtex de l'angle va al mig.</p>",
+    "<p>Amb la barra d'entrada: <code>Bisectriu(A, O, B)</code>. Cada meitat de l'angle ha de fer 22.5°.</p>"
+  ],
   "perque": "<p>Els punts de la bisectriu són a la mateixa distància dels dos costats de l'angle. Per això el parteix en dos angles iguals, de 22,5°.</p>"
 }

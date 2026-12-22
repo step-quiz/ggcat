@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>Crea <code>A=(0,0)</code> i <code>B=(2,0)</code>. Amb l'eina «Polígon regular», fes clic a A, després a B i indica 5 vèrtexs (<code>Polígon(A, B, 5)</code>).</p>",
+  "hint": [
+    "<p>Ja saps on és un costat: va de (0, 0) a (2, 0). Què han de complir els altres quatre?</p>",
+    "<p>Crea els punts (0, 0) i (2, 0). Després, amb l'eina «Polígon regular», clica'ls en aquest ordre i escriu-hi 5 vèrtexs.</p>",
+    "<p>Amb la barra d'entrada: <code>A=(0,0)</code>, <code>B=(2,0)</code> i <code>Polígon(A, B, 5)</code>.</p>"
+  ],
   "perque": "<p>Un polígon regular té tots els costats iguals i tots els angles iguals. Els angles d'un pentàgon sumen 3 · 180° = 540°, i per tant cada un fa 108°.</p>"
 }

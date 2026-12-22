@@ -103,7 +103,7 @@ CAPITOLS_DATA.forEach(c => {
     test(c.arxiu + ': un sol applet, per mirar i sense ordres pròpies', (seccio.match(/class="geogebra"/g) || []).length === 1 &&
       /data-readonly="true"/.test(seccio) && !/data-commands/.test(seccio), prova[1]);
     net(prova[2]).split('\n').forEach(l => {
-      const noms = [...tradueixOrdreGlossari(l).matchAll(/([A-Za-zÀ-ÿ·]+)\(/g)].map(m => m[1]);
+      const noms = [...tradueixOrdreGlossari(l.replace(/^[a-z]\(x\)\s*=/, '')).matchAll(/([A-Za-zÀ-ÿ·]+)\(/g)].map(m => m[1]);
       test(c.arxiu + ': «' + l + '» es pot traduir', noms.every(n => ANGLES.includes(n)), noms);
     });
   });

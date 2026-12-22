@@ -20,6 +20,10 @@
       }
     }
   ],
-  "hint": "<p>Amb l'eina «Translació segons un vector», fes clic al triangle i després al vector: <code>Translació(t, v)</code>. Cada vèrtex es desplaça 4 unitats a la dreta i 2 amunt; la forma i l'àrea no canvien.</p>",
+  "hint": [
+    "<p>El vector v = (4, 2) diu quant es mou cada punt. On anirà a parar el vèrtex que és a (0, 0)?</p>",
+    "<p>Amb l'eina «Translació segons un vector», clica el triangle i després el vector.</p>",
+    "<p>Amb la barra d'entrada: <code>Translació(t, v)</code>.</p>"
+  ],
   "perque": "<p>En una translació, tots els punts es mouen la mateixa distància i en la mateixa direcció. Per això la figura no canvia de forma ni de mida, i cada costat queda paral·lel al d'abans.</p>"
 }

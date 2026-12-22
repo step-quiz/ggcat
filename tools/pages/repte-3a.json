@@ -20,6 +20,10 @@
       }
     }
   ],
-  "hint": "<p>Escriu <code>Circumferència((0,0), 2)</code> i després <code>Circumferència((0,0), 4)</code>. Ambdues tenen el centre a l'origen però radis diferents.</p>",
+  "hint": [
+    "<p>Dues circumferències concèntriques tenen el mateix centre. Què canvia, doncs, de l'una a l'altra?</p>",
+    "<p>Amb l'eina «Circumferència: Centre i Radi», clica l'origen i escriu-hi el radi 2. Torna-ho a fer amb el radi 4.</p>",
+    "<p>Amb la barra d'entrada: <code>Circumferència((0,0), 2)</code> i <code>Circumferència((0,0), 4)</code>.</p>"
+  ],
   "perque": "<p>Són concèntriques perquè tenen el mateix centre. El radi de la gran és el doble: la seva longitud també és el doble, però el cercle que tanca té 4 vegades l'àrea del petit.</p>"
 }

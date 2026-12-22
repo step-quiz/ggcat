@@ -10,8 +10,8 @@
   <meta property="og:description" content="Repte 6C de Ggcat: Circumferència inscrita. Es construeix amb GeoGebra al navegador i es comprova a l'instant.">
   <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
-  <link rel="stylesheet" href="curs.css?v=88daaa9e">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=86ab4551">
+  <link rel="stylesheet" href="curs.css?v=86ab4551">
   <script src="https://www.geogebra.org/apps/deployggb.js"></script>
 </head>
 <body>
@@ -67,7 +67,9 @@ t=Polygon(A,B,C)"
     <template class="perque"><p>L'incentre és a la mateixa distància dels tres costats, i aquesta distància és el radi. Es mesura en perpendicular, i per això la circumferència toca cada costat en un sol punt.</p></template>
 
     <section class="chapter-section" data-zona="pista">
-<p>Troba l'incentre tallant dues bisectrius. Per saber el radi, traça la perpendicular al costat AB que passa per l'incentre i marca on talla AB: és el punt de tangència. Dibuixa la circumferència de centre l'incentre que passa per aquest punt. Amb la barra d'entrada: <code>m=Bisectriu(B, A, C)</code>, <code>n=Bisectriu(A, B, C)</code>, <code>I=Intersecció(m, n)</code>, <code>h=Perpendicular(I, c)</code>, <code>T=Intersecció(h, c)</code> i <code>Circumferència(I, T)</code> (<code>c</code> és el costat AB). Ha de sortir de centre (3, 2) i radi 2.</p>
+      <div class="pista-pas"><p>El centre és l'incentre, com al repte 6B. Et falta el radi: com es mesura la distància d'un punt a un costat?</p></div>
+      <div class="pista-pas"><p>Fes dues bisectrius i marca l'incentre. Traça la perpendicular a AB que hi passa amb l'eina «Recta perpendicular», i marca on talla AB amb l'eina «Intersecció». Amb l'eina «Circumferència donats el centre i un punt per on passa», clica l'incentre i després aquest punt.</p></div>
+      <div class="pista-pas"><p>Amb la barra d'entrada: <code>m=Bisectriu(B, A, C)</code>, <code>n=Bisectriu(A, B, C)</code>, <code>I=Intersecció(m, n)</code>, <code>h=Perpendicular(I, c)</code>, <code>T=Intersecció(h, c)</code> i <code>Circumferència(I, T)</code>. El costat AB es diu <code>c</code>.</p></div>
     </section>
 
     <nav class="chapter-nav">
@@ -78,16 +80,16 @@ t=Polygon(A,B,C)"
   </main>
 </div>
 
-<script src="glossari-data.js?v=88daaa9e"></script>
-<script src="glossari-exemples.js?v=88daaa9e"></script>
-<script src="geovalidator.js?v=88daaa9e"></script>
-<script src="validators.js?v=88daaa9e"></script>
-<script src="progress.js?v=88daaa9e"></script>
-<script src="reptes-data.js?v=88daaa9e"></script>
-<script src="ordres.js?v=88daaa9e"></script>
-<script src="construccio.js?v=88daaa9e"></script>
-<script src="capitols.js?v=88daaa9e"></script>
-<script src="../footer.js?v=88daaa9e"></script>
+<script src="glossari-data.js?v=86ab4551"></script>
+<script src="glossari-exemples.js?v=86ab4551"></script>
+<script src="geovalidator.js?v=86ab4551"></script>
+<script src="validators.js?v=86ab4551"></script>
+<script src="progress.js?v=86ab4551"></script>
+<script src="reptes-data.js?v=86ab4551"></script>
+<script src="ordres.js?v=86ab4551"></script>
+<script src="construccio.js?v=86ab4551"></script>
+<script src="capitols.js?v=86ab4551"></script>
+<script src="../footer.js?v=86ab4551"></script>
 <script>
   renderReptesSidebar('6c');
   renderSimuladors();

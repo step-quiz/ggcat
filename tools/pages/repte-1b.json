@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>Crea els tres punts i uneix-los amb l'eina «Polígon» (fes clic a A, B, C i torna a A). Amb la barra d'entrada: <code>A=(0,0)</code>, <code>B=(4,0)</code>, <code>C=(0,3)</code> i <code>Polígon(A, B, C)</code>. Amb l'eina «Longitud, perímetre o distància», fes clic a cada costat: obtindràs 4, 3 i 5. Comprova-ho: 3² + 4² = 9 + 16 = 25 = 5².</p>",
+  "hint": [
+    "<p>L'enunciat ja et diu on són els tres vèrtexs. En quin hi haurà l'angle recte? I quin costat serà el més llarg?</p>",
+    "<p>Crea els tres punts i, amb l'eina «Polígon», clica A, B, C i torna a A. Amb l'eina «Longitud, perímetre o distància», clica cada costat.</p>",
+    "<p>Amb la barra d'entrada: <code>A=(0,0)</code>, <code>B=(4,0)</code>, <code>C=(0,3)</code> i <code>Polígon(A, B, C)</code>. Els costats han de fer 4, 3 i 5.</p>"
+  ],
   "perque": "<p>Els catets són sobre els eixos, que són perpendiculars. Pel teorema de Pitàgores, la hipotenusa al quadrat és 3² + 4² = 25, i per això fa 5.</p>"
 }

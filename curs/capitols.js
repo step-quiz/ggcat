@@ -20,7 +20,7 @@
 
 var CAPITOLS_DATA = [
   { num: 0,  titol: 'Primers passos',                 arxiu: 'capitol-0.html',  goalId: 'cap-0-ex' },
-  { num: 1,  titol: 'Benvingut a GeoGebra',          arxiu: 'capitol-1.html',  goalId: 'cap-1-ex' },
+  { num: 1,  titol: 'El pla i els punts',            arxiu: 'capitol-1.html',  goalId: 'cap-1-ex' },
   { num: 2,  titol: 'Rectes i segments',              arxiu: 'capitol-2.html',  goalId: 'cap-2-ex' },
   { num: 3,  titol: 'Circumferències',                arxiu: 'capitol-3.html',  goalId: 'cap-3-ex' },
   { num: 4,  titol: 'Mesures',                        arxiu: 'capitol-4.html',  goalId: 'cap-4-ex' },

@@ -34,12 +34,6 @@ Approved, and postponed by agreement:
 - [ ] **A2 — Split `curs/capitols.js`** into data, sidebar, applets and glossary, with no change of behaviour. After the GeoGebra congress.
 - [ ] **A6 — One generator for the family.** PyCat and JSCat have older copies of `tools/generate-pages.js`: move it to `step-quiz-commons`, with each course's `PROJECTE` block apart. When one of those courses needs a change.
 
-To be decided by the owner:
-
-- [ ] **Hints in three steps** (P6): done for theme 5 as a sample. If he likes it, the other 27 challenges.
-- [ ] **«Prova-ho»** (P3): done in chapters 3 and 5 as a sample. If he likes it, the other chapters.
-- [ ] **Title of chapter 1**: «Benvingut a GeoGebra» reads oddly after chapter 0. Proposed: «El pla i els punts».
-
 Never checked, because it needs a device nobody has tried yet:
 
 - [ ] A real school tablet: the virtual keyboard (`_tancaTeclatGeoGebra`) and turning the device (`_ajustaMida`). Both were only tried in a desktop browser.

@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>Amb l'eina «Punt en un objecte», fes clic a la circumferència per crear P. Amb «Punt mitjà o centre», fes clic a P i a Q per crear M. Amb l'eina «Lloc geomètric», fes clic primer a M i després a P. Amb la barra d'entrada: <code>P=Punt(c)</code>, <code>M=PuntMitjà(P, Q)</code> i <code>LlocGeomètric(M, P)</code>. El lloc és una circumferència de radi 1.5 (la meitat de 3) amb centre a (3, 1), el punt mig de O i Q.</p>",
+  "hint": [
+    "<p>P es mou per la circumferència, i M sempre és a mig camí entre P i Q. Abans de dibuixar-ho: quina figura et sembla que farà M?</p>",
+    "<p>Crea P amb l'eina «Punt en un objecte», clicant la circumferència. Crea M amb l'eina «Punt mitjà o centre», clicant P i Q. Amb l'eina «Lloc geomètric», clica primer M i després P.</p>",
+    "<p>Amb la barra d'entrada: <code>P=Punt(c)</code>, <code>M=PuntMitjà(P, Q)</code> i <code>LlocGeomètric(M, P)</code>.</p>"
+  ],
   "perque": "<p>Surt una circumferència de radi 1,5 amb el centre al punt mig de O i Q. Com que M és sempre a mig camí entre P i Q, el seu recorregut és el de P reduït a la meitat.</p>"
 }

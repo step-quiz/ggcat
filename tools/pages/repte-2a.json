@@ -19,6 +19,10 @@
       }
     }
   ],
-  "hint": "<p>Crea <code>A=(0,0)</code> i <code>B=(3,0)</code>. Escriu <code>Polígon(A, B, 4)</code> per crear un quadrat de costat 3 sobre el segment AB.</p>",
+  "hint": [
+    "<p>Els dos punts que tens són els extrems d'un costat. Els costats que en surten hi han de ser perpendiculars i fer el mateix: on poden ser els altres dos vèrtexs?</p>",
+    "<p>Crea els punts (0, 0) i (3, 0). Després, amb l'eina «Polígon regular», clica'ls en aquest ordre i escriu-hi 4 vèrtexs.</p>",
+    "<p>Amb la barra d'entrada: <code>A=(0,0)</code>, <code>B=(3,0)</code> i <code>Polígon(A, B, 4)</code>.</p>"
+  ],
   "perque": "<p>Un quadrat demana dues coses: quatre costats iguals i quatre angles rectes. Amb només els costats iguals pot sortir un rombe.</p>"
 }

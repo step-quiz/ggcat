@@ -10,8 +10,8 @@
   <meta property="og:description" content="Capítol 10 de Ggcat: Lliscadors i construccions dinàmiques. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
   <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
-  <link rel="stylesheet" href="curs.css?v=88daaa9e">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=86ab4551">
+  <link rel="stylesheet" href="curs.css?v=86ab4551">
   <script src="https://www.geogebra.org/apps/deployggb.js"></script>
 </head>
 <body>
@@ -114,9 +114,10 @@ f(x)=a*x^2+b"
 
         <p>L'ordre <code>LlocGeomètric(B,A)</code> dibuixa el camí que segueix el punt B quan el punt A es mou per un objecte. És ideal per descobrir corbes geomètriques:</p>
 
-        <pre class="code-example">c = Circumferència((0,0), 3)
-A = Punt(c)
-M = PuntMitjà(A,(4,0))
+        <pre class="code-example" data-prova="Canvia el radi 3 per 2. Quin radi té ara el lloc geomètric?">c=Circumferència((0,0),3)
+A=Punt(c)
+F=(4,0)
+M=PuntMitjà(A,F)
 LlocGeomètric(M,A)</pre>
 
         <p class="eina"><img src="eines/lloc-geometric.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Lloc geomètric</strong>: clica primer M, el punt que dibuixa, i després A, el que es mou.</span></p>
@@ -126,11 +127,6 @@ LlocGeomètric(M,A)</pre>
         <p>El lloc de tots els punts mitjans entre un punt d'una circumferència i un punt fix exterior és una altra circumferència, de radi la meitat:</p>
 
         <div class="geogebra"
-             data-commands="c=Circle((0,0),3)
-A=Point(c)
-F=(4,0)
-M=Midpoint(A,F)
-loc=Locus(M,A)"
              data-readonly="true"
              data-height="400">
         </div>
@@ -221,16 +217,16 @@ c=Circle((0,0),1)"
   </main>
 </div>
 
-<script src="glossari-data.js?v=88daaa9e"></script>
-<script src="glossari-exemples.js?v=88daaa9e"></script>
-<script src="geovalidator.js?v=88daaa9e"></script>
-<script src="validators.js?v=88daaa9e"></script>
-<script src="progress.js?v=88daaa9e"></script>
-<script src="reptes-data.js?v=88daaa9e"></script>
-<script src="ordres.js?v=88daaa9e"></script>
-<script src="construccio.js?v=88daaa9e"></script>
-<script src="capitols.js?v=88daaa9e"></script>
-<script src="../footer.js?v=88daaa9e"></script>
+<script src="glossari-data.js?v=86ab4551"></script>
+<script src="glossari-exemples.js?v=86ab4551"></script>
+<script src="geovalidator.js?v=86ab4551"></script>
+<script src="validators.js?v=86ab4551"></script>
+<script src="progress.js?v=86ab4551"></script>
+<script src="reptes-data.js?v=86ab4551"></script>
+<script src="ordres.js?v=86ab4551"></script>
+<script src="construccio.js?v=86ab4551"></script>
+<script src="capitols.js?v=86ab4551"></script>
+<script src="../footer.js?v=86ab4551"></script>
 <script>
   renderSidebar(10);
   renderSimuladors();

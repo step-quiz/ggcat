@@ -10,8 +10,8 @@
   <meta property="og:description" content="Repte 10C de Ggcat: L'el·lipse com a lloc geomètric. Es construeix amb GeoGebra al navegador i es comprova a l'instant.">
   <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
-  <link rel="stylesheet" href="curs.css?v=88daaa9e">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=86ab4551">
+  <link rel="stylesheet" href="curs.css?v=86ab4551">
   <script src="https://www.geogebra.org/apps/deployggb.js"></script>
 </head>
 <body>
@@ -65,7 +65,9 @@ F_2=(3,0)"
     <template class="perque"><p>Els radis de les dues circumferències sumen sempre a + (10 − a) = 10. Com que M és a totes dues, la suma de les distàncies als focus també fa 10, i això és el que defineix l'el·lipse.</p></template>
 
     <section class="chapter-section" data-zona="pista">
-<p>Crea un lliscador <code>a</code> que vagi de 2 a 8 i posa'l a 5. Dibuixa la circumferència de centre F₁ i radi <code>a</code>, i la de centre F₂ i radi <code>10 - a</code> (eina «Circumferència: Centre i Radi»). Marca un dels punts on es tallen, M: la suma de distàncies als focus és a + (10 − a) = 10. Amb l'eina «Lloc geomètric», fes clic a M i després al lliscador. Amb la barra d'entrada: <code>a=PuntLliscant(2, 8, 0.1)</code>, <code>a=5</code>, <code>c=Circumferència(F_1, a)</code>, <code>d=Circumferència(F_2, 10 - a)</code>, <code>M=Intersecció(c, d, 1)</code> i <code>LlocGeomètric(M, a)</code>. Surt mitja el·lipse; l'altre punt de tall dibuixa l'altra meitat.</p>
+      <div class="pista-pas"><p>La suma MF₁ + MF₂ sempre ha de fer 10. Si MF₁ fa a, quant ha de fer MF₂?</p></div>
+      <div class="pista-pas"><p>Fes un lliscador <code>a</code> de 2 a 8 amb l'eina «Punt lliscant» i posa'l a 5. Amb l'eina «Circumferència: Centre i Radi», dibuixa la de centre F₁ i radi <code>a</code> i la de centre F₂ i radi <code>10 - a</code>. Marca un dels punts on es tallen, M, amb l'eina «Intersecció». Amb l'eina «Lloc geomètric», clica M i després el lliscador.</p></div>
+      <div class="pista-pas"><p>Amb la barra d'entrada: <code>a=PuntLliscant(2, 8, 0.1)</code>, <code>a=5</code>, <code>c=Circumferència(F_1, a)</code>, <code>d=Circumferència(F_2, 10 - a)</code>, <code>M=Intersecció(c, d, 1)</code> i <code>LlocGeomètric(M, a)</code>. Surt mitja el·lipse: l'altre punt de tall dibuixa l'altra meitat.</p></div>
     </section>
 
     <nav class="chapter-nav">
@@ -76,16 +78,16 @@ F_2=(3,0)"
   </main>
 </div>
 
-<script src="glossari-data.js?v=88daaa9e"></script>
-<script src="glossari-exemples.js?v=88daaa9e"></script>
-<script src="geovalidator.js?v=88daaa9e"></script>
-<script src="validators.js?v=88daaa9e"></script>
-<script src="progress.js?v=88daaa9e"></script>
-<script src="reptes-data.js?v=88daaa9e"></script>
-<script src="ordres.js?v=88daaa9e"></script>
-<script src="construccio.js?v=88daaa9e"></script>
-<script src="capitols.js?v=88daaa9e"></script>
-<script src="../footer.js?v=88daaa9e"></script>
+<script src="glossari-data.js?v=86ab4551"></script>
+<script src="glossari-exemples.js?v=86ab4551"></script>
+<script src="geovalidator.js?v=86ab4551"></script>
+<script src="validators.js?v=86ab4551"></script>
+<script src="progress.js?v=86ab4551"></script>
+<script src="reptes-data.js?v=86ab4551"></script>
+<script src="ordres.js?v=86ab4551"></script>
+<script src="construccio.js?v=86ab4551"></script>
+<script src="capitols.js?v=86ab4551"></script>
+<script src="../footer.js?v=86ab4551"></script>
 <script>
   renderReptesSidebar('10c');
   renderSimuladors();
