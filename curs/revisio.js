@@ -5,8 +5,9 @@
 // activitat (cada applet dels capítols i cada repte) surten tres botons:
 //   ✓ M'agrada · ✗ No funciona bé · ? Vull comentar
 // A la capçalera hi ha «Copia totes les respostes»: copia un text que el
-// professor enganxa a un formulari de Google. Qui llegeix el full de càlcul del
-// formulari és tools/analitzador-respostes.html.
+// professor enganxa a un formulari de Google. L'adreça del formulari no és aquí: la dona
+// qui organitza la revisió. Qui llegeix el full de càlcul del formulari és
+// tools/analitzador-respostes.html.
 //
 // Qui el carrega: el final de capitols.js (pàgines de curs/) i index.html
 // (portada), només si l'adreça porta ?revisio=… o si el mode ja és actiu en
@@ -20,11 +21,6 @@
 //   localStorage.ggcat_revisio_respostes    les respostes d'aquest navegador
 // Res no s'envia enlloc. No es toca el progrés de l'alumne (geocat_progress).
 // ════════════════════════════════════════════════════════
-
-// Adreça del formulari de Google (la de «Envia» → enllaç). Si és buida, el botó
-// «Obre el formulari» no surt i el missatge diu que s'enganxi el text al formulari.
-var FORMULARI_URL = '';
-
 
 var GGCAT_REVISIO = (function() {
 
@@ -281,7 +277,6 @@ var GGCAT_REVISIO = (function() {
         '<button type="button" class="rev-tanca" aria-label="Tanca">✕</button></div>' +
       '<div class="rev-panell-cos">' +
         '<p class="rev-missatge" role="status"></p>' +
-        '<p class="rev-formulari" hidden><a target="_blank" rel="noopener">Obre el formulari</a></p>' +
         '<p class="rev-falten" hidden></p>' +
         '<label class="rev-general"><span>Comentari general sobre el web (opcional)</span><textarea rows="2"></textarea></label>' +
         '<ul class="rev-llista"></ul>' +
@@ -382,16 +377,11 @@ var GGCAT_REVISIO = (function() {
   function copia() {
     var e = llegeix(), t = text(e, ara(), aparell());
     obrePanell(false);
-    panell.querySelector('.rev-formulari').hidden = true;
     if (!contestades(e).length && !neteja(e.general)) return;      // res per copiar: ho diu el panell
     function fet() {
       var ambElDit = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-      missatge('Copiat. Ara ' + (FORMULARI_URL ? 'obre el formulari' : 'ves al formulari') + ' i enganxa-hi el text (' +
+      missatge('Copiat. Ara ves al formulari i enganxa-hi el text (' +
         (ambElDit ? 'mantén el dit premut i tria «Enganxa»' : 'Ctrl+V, o Cmd+V en un Mac') + ').');
-      if (FORMULARI_URL) {
-        panell.querySelector('.rev-formulari a').href = FORMULARI_URL;
-        panell.querySelector('.rev-formulari').hidden = false;
-      }
     }
     function aMa() {       // el navegador no ha deixat: el text queda seleccionat
       var d = panell.querySelector('.rev-text'), a = d.querySelector('textarea');
@@ -496,7 +486,6 @@ var GGCAT_REVISIO = (function() {
     '.rev-comptador:hover,.rev-nou:hover,.rev-surt:hover{background:#f4f4f5}.rev-copia:hover,.rev-entesos:hover{background:#3f3f46}',
     '.rev-n{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:bottom}',
     '.rev-comptador .rev-icona,.rev-benvinguda .rev-icona{width:16px;height:16px;font-size:11px}.rev-comptador svg,.rev-benvinguda svg{width:10px;height:10px}',
-    'body.dark .rev-cap .rev-copia{border-color:#a1a1aa}',
 
     '.rev-benvinguda{display:flex;align-items:center;gap:16px;background:#18181b;color:#fff;padding:12px 16px;font-size:var(--fs-md);line-height:1.6}',
     '.rev-benvinguda p{margin:0;flex:1}.rev-benvinguda .rev-entesos{background:#fff;color:#18181b;min-height:36px;flex:none}',
@@ -508,7 +497,6 @@ var GGCAT_REVISIO = (function() {
     '.rev-panell h2{font-size:var(--fs-lg);margin:0}.rev-tanca{width:36px;height:36px;border:0;background:none;color:inherit;font-size:var(--fs-lg);cursor:pointer}',
     '.rev-panell-cos{padding:14px 18px 18px;overflow-y:auto}.rev-panell p{margin:0 0 .8rem}',
     '.rev-missatge{font-weight:700}.rev-falten{background:#fff4e0;border-radius:6px;padding:8px 12px}',
-    '.rev-formulari a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:6px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none}',
     '.rev-llista{list-style:none;margin:14px 0;padding:0}.rev-llista li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px;align-items:start;padding:7px 0;border-top:1px solid #e4e4e7}',
     '.rev-llista a{color:#1d4ed8;overflow-wrap:anywhere}.rev-llista-text{grid-column:2;white-space:pre-wrap;overflow-wrap:anywhere}',
     '.rev-text{margin:0 0 14px}.rev-text summary{cursor:pointer}.rev-text textarea{margin:8px 0;font-size:var(--fs-sm)}.rev-text p{font-size:var(--fs-sm)}',
@@ -520,15 +508,12 @@ var GGCAT_REVISIO = (function() {
     // Amb el dit: botons de 44 px, i lletra de 16 px als quadres de text (amb menys, Safari
     // de l'iPad i de l'iPhone amplia la pàgina quan s'hi comença a escriure)
     '@media (pointer:coarse){.rev-boto{min-height:44px;border-radius:22px}.rev-tira textarea,.rev-panell textarea{font-size:16px}}',
-    '@media (max-width:800px){',
+    '@media (max-width:900px){',
     '  .rev-cap{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#fff;color:#18181b;border-top:2px solid #18181b;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}',
     '  .rev-cap button{min-height:44px}.rev-cap .rev-copia{flex:1;white-space:normal;line-height:1.25}.rev-comptador-nom{display:none}',
     '  body.rev-actiu{padding-bottom:60px}',
     '  .rev-benvinguda{flex-direction:column;align-items:flex-start;gap:10px}',
-    '}',
-    // Al mòbil, la capçalera del web és més ampla que la pantalla (420 px) i eixampla tota la
-    // pàgina: la barra de baix quedaria mig fora. Aquí el que sobra es desplaça dins la capçalera.
-    '@media (max-width:480px){.curs-header{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}}'
+    '}'
   ].join('\n');
 
 

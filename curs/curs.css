@@ -59,6 +59,14 @@ a.curs-header-logo:visited, a.curs-header-logo:hover { color: inherit; text-deco
   gap: 7px;
 }
 
+/* El logo: un sol fitxer per a la capçalera, la portada i la icona de la pestanya */
+.logo-icon {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  background: url('../favicon.svg') center / contain no-repeat;
+}
+
 /* Títol del capítol/repte: amagat per guanyar amplada de lectura */
 .curs-header-title {
   display: none;
@@ -89,6 +97,16 @@ a.curs-header-logo:visited, a.curs-header-logo:hover { color: inherit; text-deco
 .curs-nav a:hover  { background: rgba(0,0,0,0.05); color: var(--text); }
 /* Opció seleccionada: només una vora negra gruixuda, sense fons */
 .curs-nav a.active { background: none; color: #000; border-color: #000; }
+
+/* Mòbil: del logo i del Glossari només queda la icona, i així hi cap tot el menú */
+@media (max-width: 480px) {
+  .curs-header { padding: 0 10px; gap: 8px; }
+  .curs-header-logo { font-size: 0; }
+  .curs-header-logo .logo-icon { width: 1.4rem; height: 1.4rem; }
+  .curs-nav { margin-left: 0; gap: 0; }
+  .curs-nav a { padding: 2px 6px; }
+  .glossari-curs-text { display: none; }
+}
 
 
 /* ══════════════════════════════════════════════════════
@@ -189,11 +207,11 @@ a.curs-header-logo:visited, a.curs-header-logo:hover { color: inherit; text-deco
   .geogebra-wrap { margin-right: 0; width: 100%; }   /* tampoc cap applet hi entra */
 }
 
-/* Limita l'amplada de lectura del text, però NO dels widgets GeoGebra */
+/* Limita l'amplada de lectura del text (unes 79 lletres), però no la dels applets */
 .chapter-header,
 .chapter-nav,
 .chapter-section > *:not(.geogebra-wrap) {
-  max-width: 800px;
+  max-width: 680px;
 }
 
 .chapter-header { margin-bottom: 2rem; }
@@ -222,6 +240,7 @@ a.curs-header-logo:visited, a.curs-header-logo:hover { color: inherit; text-deco
   color: var(--text);
 }
 .chapter-section p { margin-bottom: 0.8rem; }
+.chapter-section p:not(.ara-pots) a { color: var(--accent); }
 
 code {
   font-family: var(--mono);
@@ -284,15 +303,11 @@ pre.code-example {
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
-  opacity: 0.75;
 }
 .zona-cos { padding: 1rem 1.5rem 0.5rem; }
-.zona-cos > *:not(.geogebra-wrap):not(.chapter-section) { max-width: 800px; }
 /* Dins una zona, l'applet ocupa l'amplada de la zona (fora, s'estén fins a la vora dreta de la pàgina) */
 .zona .geogebra-wrap { margin: 0.5rem 0 1rem; width: 100%; }
-.chapter-section > .zona { max-width: none; }
-.zona-cos > .chapter-section:last-child,
-.zona-cos > p:last-child { margin-bottom: 0.8rem; }
+.zona-cos > .chapter-section:last-child { margin-bottom: 0.8rem; }
 
 .zona-teoria   { border-color: #93c5fd; }
 .zona-teoria   > .zona-cap { background: #eff6ff; color: #1e3a8a; }
@@ -325,8 +340,67 @@ pre.code-example {
 .ggb-etiqueta-detall { font-weight: 400; }
 .ggb-etiqueta-mira     { background: #e5e7eb; color: #374151; }
 .ggb-etiqueta-treballa { background: var(--accent); color: #fff; }
-.ggb-mira     > .ggb-etiqueta + div { border: 2px dashed #9ca3af !important; border-top-left-radius: 0 !important; }
-.ggb-treballa > .ggb-etiqueta + div { border: 3px solid var(--accent) !important; border-top-left-radius: 0 !important; }
+.ggb-applet { width: 100%; overflow: hidden; background: #f8f8f8; border-radius: 0 8px 8px 8px; }
+.ggb-mira     > .ggb-applet { border: 2px dashed #9ca3af; }
+.ggb-treballa > .ggb-applet { border: 3px solid var(--accent); }
+
+/* ── La mateixa construcció amb una eina: icona, nom i on s'ha de clicar ── */
+.eina {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.eina img { flex: none; }
+p.eina {
+  background: #f8fafc;
+  border-left: 4px solid #93c5fd;
+  padding: 0.45rem 0.8rem;
+}
+
+/* ── Capítol 0: passos que es marquen sols (passos.js) ── */
+.passos {
+  list-style: none;
+  counter-reset: pas;
+  margin: 1rem 0;
+}
+.passos li {
+  counter-increment: pas;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.4rem 0;
+}
+.passos li::before {
+  content: counter(pas);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 2px solid #92400e;
+  border-radius: 50%;
+  color: #92400e;
+  font-weight: 700;
+}
+.passos li.fet::before { content: '✓'; background: #166534; border-color: #166534; color: #fff; }
+.pas-fet { color: #166534; font-weight: 700; }
+
+/* ── «Ara pots fer»: els reptes que ja es poden fer, al resum de cada capítol ── */
+.ara-pots { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.ara-pots a {
+  font-size: var(--fs-sm);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #166534;
+  border-radius: 6px;
+  color: #14532d;
+  background: #fff;
+  text-decoration: none;
+}
+.ara-pots a:hover { background: #dcfce7; }
+
+/* ── Pista per passos (capitols.js, _pistesPerPassos) ── */
+.pista-pas + .pista-pas { border-top: 1px solid #86efac; padding-top: 0.8rem; }
+.pista-mes { margin-bottom: 0.8rem; }
 
 /* Navegació entre capítols */
 .chapter-nav {
@@ -391,6 +465,7 @@ pre.code-example {
 /* Toolbar inline (Comprova + Reinicia + badge) */
 .ggb-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   padding: 0.4rem 0.6rem;
@@ -408,35 +483,49 @@ pre.code-example {
   background: #e5e7eb;
   color: #4b5563;
   font-weight: 700;
+  white-space: nowrap;
 }
 .ggb-ready { background: #e5e7eb; color: #4b5563; }
-.ggb-ok    { background: #dcfce7; color: #16a34a; }
-.ggb-ko    { background: #fee2e2; color: #dc2626; }
+.ggb-ok    { background: #dcfce7; color: #166534; }
+.ggb-ko    { background: #fee2e2; color: #991b1b; }
 
 .ggb-btn {
   font-family: var(--mono);
   font-size: var(--fs-sm);
   font-weight: 700;
   padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-.ggb-btn:hover { opacity: 0.8; }
-
-.ggb-btn-check {
-  background: var(--accent, #2563eb);
-  color: #fff;
-  border: none;
-}
-.ggb-btn-reset {
   background: transparent;
-  color: var(--muted, #4b5563);
-  border: 1px solid var(--border, #d0d0d0);
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
 }
-.ggb-btn-reset:hover {
-  border-color: var(--text, #1a1a1a);
-  color: var(--text, #1a1a1a);
+.ggb-btn:hover { border-color: var(--text); color: var(--text); }
+.ggb-btn-primari { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ggb-btn-primari:hover { border-color: var(--accent); color: #fff; opacity: 0.8; }
+/* «Segur? Torna-hi a clicar»: Reinicia esborraria la feina */
+.ggb-btn-segur,
+.ggb-btn-segur:hover { background: #fee2e2; border-color: #991b1b; color: #991b1b; }
+.ggb-btn-enllac { margin-left: auto; border-color: transparent; }
+
+/* Hi ha una construcció desada d'aquest exercici */
+.ggb-continua {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: #eff6ff;
+}
+.ggb-enllac {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 4px 8px;
+  font: 400 var(--fs-sm) var(--mono);
 }
 
 /* Feedback de validació */
@@ -447,8 +536,19 @@ pre.code-example {
   font-weight: 700;
   min-height: 1.4em;
 }
-.simulador-feedback.fb-ok { color: #16a34a; }
-.simulador-feedback.fb-ko { color: #dc2626; }
+.simulador-feedback.fb-ok { color: #166534; }
+.simulador-feedback.fb-ko { color: #b91c1c; }
+.fb-seguent { margin-left: 0.6rem; color: var(--accent); }
+
+/* El perquè d'un repte: surt quan està ben resolt */
+.ggb-perque {
+  max-width: 680px;
+  margin-top: 0.6rem;
+  padding: 0.7rem 1rem;
+  border-left: 4px solid #166534;
+  background: #f0fdf4;
+}
+.ggb-perque p { margin: 0.2rem 0 0; }
 
 /* Avís quan GeoGebra no es pot carregar (sense connexió o geogebra.org caigut) */
 .ggb-error {
@@ -466,38 +566,6 @@ pre.code-example {
 }
 .ggb-error p { margin: 0; }
 .ggb-error .ggb-btn { margin-top: 0.6rem; }
-
-/* Overlay de reload quan GeoGebra no renderitza */
-.ggb-reload-overlay {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(248, 248, 248, 0.92);
-  cursor: pointer;
-  z-index: 10;
-  border-radius: 8px;
-  transition: background 0.15s;
-}
-.ggb-reload-overlay:hover {
-  background: rgba(240, 240, 240, 0.96);
-}
-.ggb-reload-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--accent, #2563eb);
-  font-family: var(--mono);
-  font-size: var(--fs-md);
-  font-weight: 700;
-}
-.ggb-reload-icon {
-  font-size: var(--fs-xxl);
-  line-height: 1;
-}
-
 
 /* ══════════════════════════════════════════════════════
    PÀGINA INDEX DEL CURS
@@ -609,8 +677,8 @@ pre.code-example {
   color: var(--accent);
   margin-bottom: 2px;
 }
-.reptes-graella td a.fet { border-color: #16a34a; }
-.reptes-graella td a.fet .reptes-graella-id { color: #16a34a; }
+.reptes-graella td a.fet { border-color: #166534; }
+.reptes-graella td a.fet .reptes-graella-id { color: #166534; }
 .reptes-graella-buida {
   border: 1px dashed var(--border);
   border-radius: 8px;
@@ -777,20 +845,6 @@ pre.code-example {
 .glossari-grid > span { color: #1a1a1a; }
 .glossari-grid > span code { color: inherit; background: none; padding: 0; font-size: 1em; }
 
-.glossari-example {
-  font-family: var(--mono);
-  font-size: var(--fs-md);
-  line-height: 1.6;
-  color: #1a1a1a;
-  background: #f5f5f5;
-  border: 1px solid #e5e5e5;
-  border-radius: 4px;
-  padding: 8px 12px;
-  margin: 6px 0;
-  overflow-x: auto;
-  white-space: pre;
-}
-
 .glossari-rules .glossari-rule {
   font-family: var(--mono);
   font-size: var(--fs-md);
@@ -844,8 +898,13 @@ pre.code-example {
 .glossari-tornar:hover { text-decoration: underline; }
 .glossari-exemple-titol { font-size: var(--fs-lg); color: #1a1a1a; margin: 0 0 4px; }
 .glossari-exemple-desc { color: #1a1a1a; margin: 0 0 12px; }
-.glossari-exemple-label { display: block; font-size: var(--fs-sm); font-weight: 700; margin-bottom: 4px; }
-.glossari-exemple-codi {
+.glossari-exemple-applet { border: 2px solid #d0d0d0; border-radius: 8px; overflow: hidden; min-height: 380px; }
+
+/* Quadre d'ordres que es pot editar i executar (ordres.js): glossari i «Prova-ho» dels capítols */
+.ordres { margin: 0.8rem 0; }
+.ordres-titol { display: block; font-size: var(--fs-sm); font-weight: 700; margin-bottom: 4px; }
+.ordres-codi {
+  display: block;
   width: 100%;
   font-family: var(--mono);
   font-size: var(--fs-md);
@@ -857,13 +916,19 @@ pre.code-example {
   padding: 8px 12px;
   resize: vertical;
 }
-.glossari-exemple-codi:focus { outline: none; border-color: var(--accent); }
-.glossari-exemple-botons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
-.glossari-exemple-msg { font-size: var(--fs-sm); color: #4b5563; }
-.glossari-exemple-ok { color: #16a34a; }
-.glossari-exemple-error { color: #dc2626; }
-.glossari-exemple-prova { font-size: var(--fs-sm); color: #374151; background: #fffbeb; border-left: 4px solid #f59e0b; padding: 6px 10px; margin: 4px 0 10px; }
-.glossari-exemple-applet { border: 2px solid #d0d0d0; border-radius: 8px; overflow: hidden; min-height: 380px; }
+.ordres-codi:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ordres-botons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.ordres-msg { font-size: var(--fs-sm); color: #4b5563; }
+.ordres-ok { color: #166534; }
+.ordres-error { color: #b91c1c; }
+.ordres .ordres-prova {
+  font-size: var(--fs-sm);
+  color: #374151;
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  padding: 6px 10px;
+  margin: 4px 0 10px;
+}
 
 /* Mobile: fullscreen */
 @media (max-width: 640px) {
@@ -888,7 +953,6 @@ pre.code-example {
   /* Pantalla estreta: la paraula a dalt i la descripció a sota, sagnada */
   .glossari-grid { font-size: var(--fs-sm); gap: 0; grid-template-columns: 1fr; }
   .glossari-grid > span { padding-left: 1.5em; margin-bottom: 6px; }
-  .glossari-example { font-size: var(--fs-sm); padding: 6px 10px; }
 }
 
 @media (max-width: 700px) {
@@ -899,47 +963,12 @@ pre.code-example {
 /* ── Progrés: checkmark a la sidebar ────────────────── */
 .sidebar-check {
   display: inline-block;
-  color: #4ade80;
+  color: #166534;
   font-weight: 700;
   margin-right: 4px;
   font-size: 0.85em;
 }
-body.light .sidebar-check { color: #16a34a; }
 
-
-/* ══════════════════════════════════════════════════════
-   REPTES — Badge de dificultat
-══════════════════════════════════════════════════════ */
-
-.repte-badge {
-  display: inline-block;
-  font-size: var(--fs-xs);
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-bottom: 8px;
-}
-.repte-badge.facil  { background: rgba(74,222,128,0.15); color: #16a34a; }
-.repte-badge.mitja  { background: rgba(251,191,36,0.15);  color: #b45309; }
-.repte-badge.dificil { background: rgba(255,82,82,0.15);  color: #dc2626; }
-
-/* Bloc de pistes (details/summary) */
-details.pista {
-  margin-top: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 14px;
-  font-size: var(--fs-md);
-}
-details.pista summary {
-  cursor: pointer;
-  color: var(--muted);
-  font-weight: 700;
-  user-select: none;
-}
-details.pista[open] summary { color: var(--text); margin-bottom: 8px; }
-details.pista p { color: var(--text); }
 
 /* Enllaç a un altre web de Step Quiz amb el mateix tema (Regle i compàs), al final de l'Objectiu */
 .altre-web {

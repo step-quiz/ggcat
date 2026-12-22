@@ -2,35 +2,23 @@
   "type": "repte",
   "id": "4a",
   "titol": "Pentàgon regular",
-  "difficulty": "facil",
-  "prev": {
-    "url": "repte-3c.html",
-    "label": "Repte anterior"
-  },
-  "next": {
-    "url": "repte-4b.html",
-    "label": "Repte següent"
-  },
-  "hint": "<p>Crea <code>A=(0,0)</code> i <code>B=(2,0)</code>. Amb l'eina «Polígon regular», fes clic a A, després a B i indica 5 vèrtexs (<code>Polígon(A, B, 5)</code>).</p>",
   "sections": [
     {
-      "parts": [
-        {
-          "h2": "Objectiu",
-          "body": "<p>Construeix un <strong>pentàgon regular de costat 2</strong> amb un costat sobre l'eix X: dos vèrtexs consecutius han de ser <strong>(0, 0)</strong> i <strong>(2, 0)</strong>.</p>"
-        },
-        {
-          "h2": "Widget",
-          "simulador": {
-            "commands": "",
-            "fixed": "",
-            "tools": "0 | 1 | 51",
-            "goalId": "repte-4a",
-            "height": 440
-          },
-          "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>"
-        }
-      ]
+      "zona": "objectiu",
+      "body": "<p>Construeix un <strong>pentàgon regular de costat 2</strong> amb un costat sobre l'eix X: dos vèrtexs consecutius han de ser <strong>(0, 0)</strong> i <strong>(2, 0)</strong>.</p>"
+    },
+    {
+      "zona": "exercici",
+      "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>",
+      "simulador": {
+        "commands": "",
+        "fixed": "",
+        "tools": "0 | 1 | 51",
+        "goalId": "repte-4a",
+        "height": 440
+      }
     }
-  ]
+  ],
+  "hint": "<p>Crea <code>A=(0,0)</code> i <code>B=(2,0)</code>. Amb l'eina «Polígon regular», fes clic a A, després a B i indica 5 vèrtexs (<code>Polígon(A, B, 5)</code>).</p>",
+  "perque": "<p>Un polígon regular té tots els costats iguals i tots els angles iguals. Els angles d'un pentàgon sumen 3 · 180° = 540°, i per tant cada un fa 108°.</p>"
 }

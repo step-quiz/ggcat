@@ -27,7 +27,7 @@ const VALIDATORS = {
 
   // ════════════════════════════════════════════════════
   // Reptes: graella de 10 temes × 3 nivells (repte-<tema><nivell>).
-  // El què de cada casella és a REPTES_SPECIFICATION.md (secció 9).
+  // El què de cada casella és a REPTES_SPECIFICATION.md (secció 7).
   // ════════════════════════════════════════════════════
 
   // ── 1A — Triangle equilàter de costat 4, amb vèrtexs a (0,0) i (4,0) ──
@@ -75,6 +75,12 @@ const VALIDATORS = {
     var costats = GV.countSegments(3);
     if (costats === 0) return 'Falta el quadrat: fes-lo amb l\'eina «Polígon regular», amb 4 vèrtexs.';
     if (costats < 4) return 'Un quadrat té 4 costats de longitud 3, i ara n\'hi ha ' + costats + '.';
+    // Amb quatre costats iguals també pot sortir un rombe: els altres dos vèrtexs han de
+    // ser just a sobre, o just a sota, de (0, 0) i de (3, 0)
+    if (![3, -3].some(function(y) { return GV.hasPointAt(0, y) && GV.hasPointAt(3, y); }))
+      return 'Els quatre costats fan 3, però els angles no són rectes: això és un rombe.';
+    if (GV.polygonsWithArea(9, 0.3).length < 1)
+      return 'Tens els quatre costats, però falta el quadrat: fes-lo amb l\'eina «Polígon regular», amb 4 vèrtexs.';
     return true;
   },
 
@@ -169,7 +175,7 @@ const VALIDATORS = {
     if (GV.polygonsWithArea(13.5 * Math.sqrt(3), 0.5).length < 1)   // 27√3/2 ≈ 23.383
       return GV.names('polygon').length
         ? 'El polígon no és un hexàgon regular: els sis costats han de ser iguals.'
-        : 'Tens sis punts sobre c; falta l\'hexàgon: uneix-los amb l\'eina «Polígon», un darrere l\'altre.';
+        : 'Tens sis punts sobre c; falta l\'hexàgon: amb l\'eina «Polígon regular», clica dos punts seguits i escriu-hi 6. Si surt a fora, clica\'ls al revés.';
     return true;
   },
 
@@ -271,8 +277,7 @@ const VALIDATORS = {
   // ── 6C — Incentre (3,2) i circumferència inscrita de radi 2 ──
   'repte-6c': function(api, GV) {
     if (!GV.hasPointAt(3, 2, GV.tol, ['A', 'B', 'C']))
-      return 'Falta l\'incentre: marca el punt on es tallen les bisectrius ' +
-             '(o el centre de la circumferència inscrita, amb «Punt mitjà o centre»).';
+      return 'Falta l\'incentre: marca el punt on es tallen dues bisectrius, amb l\'eina «Intersecció».';
     var ok = GV.circles().some(function(c) {
       return Math.abs(c.cx - 3) < GV.tol && Math.abs(c.cy - 2) < GV.tol &&
              Math.abs(c.r - 2) < GV.tol;
@@ -563,12 +568,12 @@ const VALIDATORS = {
     return 'La circumferència té el centre a l\'origen, però el radi ha de ser 3.';
   },
 
-  // ── Capítol 4 — Angle ≈ 56.31° (vèrtex B amb A=(0,0),B=(4,0),C=(2,3)) ──
+  // ── Capítol 4 — Angle B del triangle A=(0,0), B=(4,0), C=(1,3): 45° (els altres, 71,57° i 63,43°) ──
   'cap-4-ex': function(api, GV) {
     var angles = GV.names('angle');
     if (angles.length === 0) return 'Falta l\'angle: eina «Angle», clic a A, a B i a C (el vèrtex, B, al mig).';
     var ok = angles.some(function(a) {
-      try { return GV.angleIs(a, 56.31); } catch (e) { return false; }
+      try { return GV.angleIs(a, 45); } catch (e) { return false; }
     });
     return ok || 'L\'angle que has mesurat no és el del vèrtex B: fes clic a A, B i C, amb B al mig.';
   },
@@ -593,22 +598,21 @@ const VALIDATORS = {
     return 'La recta nova ha de ser paral·lela a f i passar per P.';
   },
 
-  // ── Capítol 7 — Polígon regular de 6 costats iguals ───
+  // ── Capítol 7 — Hexàgon regular ───────────────────────
+  // Amb perímetre P, el costat ha de fer P/6 i n'hi ha d'haver sis; i l'àrea, la d'un
+  // hexàgon regular, que és la més gran que pot tenir un hexàgon amb aquest perímetre.
   'cap-7-ex': function(api, GV) {
-    if (GV.names('polygon').length === 0)
+    var poligons = GV.names('polygon');
+    if (poligons.length === 0)
       return 'Falta l\'hexàgon: eina «Polígon regular», clic a dos punts i 6 vèrtexs.';
-    var lens = [];
-    GV.names('segment').forEach(function(s) {
-      try {
-        var l = api.getValue('Length(' + s + ')');
-        if (isFinite(l) && l > 0.1) lens.push(l);
-      } catch (e) {}
+    function costat(p) { return api.getValue('Perimeter(' + p + ')') / 6; }
+    var iguals = poligons.filter(function(p) { return GV.countSegments(costat(p), 0.02 * costat(p)) >= 6; });
+    if (iguals.length === 0) return 'El polígon no és un hexàgon regular: ha de tenir 6 costats iguals.';
+    var ok = iguals.some(function(p) {
+      var area = 1.5 * Math.sqrt(3) * costat(p) * costat(p);
+      return Math.abs(api.getValue(p) - area) < 0.02 * area;
     });
-    lens.sort(function(a, b) { return a - b; });
-    for (var k = 0; k <= lens.length - 6; k++) {
-      if (Math.abs(lens[k] - lens[k + 5]) < 0.15) return true;
-    }
-    return 'El polígon no és un hexàgon regular: ha de tenir 6 costats iguals.';
+    return ok || 'L\'hexàgon té els 6 costats iguals, però no és regular: els 6 angles també han de ser iguals.';
   },
 
   // ── Capítol 8 — Reflexió: triangle imatge amb vèrtexs propers a (-1,1),(-4,1),(-2,4) ──

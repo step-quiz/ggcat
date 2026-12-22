@@ -4,12 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ggcat — GeoGebra al navegador</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Aprèn geometria dinàmica amb GeoGebra, en català i al navegador: capítols curts i reptes que es comproven a l'instant.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ggcat — GeoGebra en català, al navegador">
+  <meta property="og:description" content="Aprèn geometria dinàmica amb GeoGebra: capítols curts i reptes que es comproven a l'instant.">
+  <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
+  <meta property="og:url" content="https://ggcat.step-quiz.net/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts/space-mono.css?v=88daaa9e">
+  <link rel="stylesheet" href="style.css?v=88daaa9e">
   <style>
-    /* La landing no ha de tenir overflow: hidden */
-    html, body { height: auto; overflow: auto; }
-
     /* ── Hero ────────────────────────────────────────── */
     .landing {
       flex: 1;
@@ -28,7 +32,7 @@
       justify-content: center;
       gap: 0.6rem;
     }
-    .hero-logo svg { width: 3rem; height: 3rem; }
+    .hero-logo .logo-icon { width: 3rem; height: 3rem; }
     .hero-logo-name {
       font-size: var(--fs-xxl);
       font-weight: 700;
@@ -95,35 +99,6 @@
       border: 2px solid var(--accent);
     }
     .cta-primary:hover { filter: brightness(1.15); }
-    .cta-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 2px solid var(--border);
-    }
-    .cta-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    body.light .cta-secondary { color: var(--text); }
-    body.light .cta-secondary:hover { color: var(--accent); }
-
-    /* ── Feature pills ───────────────────────────────── */
-    .features {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 420px;
-    }
-    .feature {
-      font-size: var(--fs-sm);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
     /* ── Responsive ──────────────────────────────────── */
     @media (max-width: 480px) {
       .hero-logo-name { font-size: var(--fs-xl); }
@@ -134,15 +109,6 @@
   </style>
 </head>
 <body>
-
-<!-- Tema: aplicat immediatament per evitar flash -->
-<script>
-  (function() {
-    var saved = null;
-    try { saved = localStorage.getItem('geocat-theme'); } catch(_) {}
-    if (saved !== 'dark') document.body.classList.add('light');
-  })();
-</script>
 
 <!-- Mode debug: si la URL és index.html?debug=1, redirigim al panell de tests del curs -->
 <script>
@@ -157,25 +123,16 @@
      ══════════════════════════════════════════════════════ -->
 <header class="topbar">
   <a class="logo" href="index.html" title="Inici de Ggcat">
-    <span class="logo-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1.4em" height="1.4em" style="vertical-align:middle">
-        <circle cx="50" cy="22" r="10" fill="#2563eb"/>
-        <line x1="50" y1="32" x2="30" y2="82" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
-        <line x1="50" y1="32" x2="70" y2="82" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
-        <line x1="26" y1="72" x2="74" y2="72" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
-      </svg>
-    </span>
+    <span class="logo-icon"></span>
     <span>Ggcat</span>
   </a>
 
-  <nav class="topbar-nav">
-    <a href="curs/capitol-1.html" class="topbar-nav-link">Capítols</a>
-    <a href="curs/repte-1a.html"   class="topbar-nav-link">Reptes</a>
+  <nav class="topbar-nav" aria-label="Principal">
+    <a href="curs/capitol-0.html" class="topbar-nav-link">Capítols</a>
+    <a href="curs/repte-1a.html" class="topbar-nav-link">Reptes</a>
   </nav>
 
-  <div class="topbar-actions">
-    <button id="btn-theme" class="btn btn-theme" aria-label="Canvia el tema"></button>
-  </div>
+  <div class="topbar-actions"></div>
 </header>
 
 
@@ -186,12 +143,7 @@
 
   <!-- Logo + nom -->
   <div class="hero-logo">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-      <circle cx="50" cy="22" r="10" fill="#2563eb"/>
-      <line x1="50" y1="32" x2="30" y2="82" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
-      <line x1="50" y1="32" x2="70" y2="82" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
-      <line x1="26" y1="72" x2="74" y2="72" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
-    </svg>
+    <span class="logo-icon"></span>
     <span class="hero-logo-name">Gg<span>cat</span></span>
   </div>
 
@@ -200,21 +152,21 @@
     Aprèn geometria dinàmica amb GeoGebra i en català.
   </p>
 
-  <!-- Stats -->
+  <!-- Comptadors: els números els posa tools/generate-pages.js -->
   <div class="stats">
     <div class="stat">
-      <span class="stat-num">10</span>
+      <span class="stat-num" data-recompte="capitols">11</span>
       <span class="stat-lbl">Capítols</span>
     </div>
     <div class="stat">
-      <span class="stat-num">30</span>
+      <span class="stat-num" data-recompte="reptes">30</span>
       <span class="stat-lbl">Reptes</span>
     </div>
   </div>
 
   <!-- CTAs -->
   <div class="cta-group">
-    <a href="curs/capitol-1.html" class="cta cta-primary">
+    <a href="curs/capitol-0.html" class="cta cta-primary">
       📐 Comença el curs
     </a>
   </div>
@@ -226,43 +178,14 @@
      Scripts
      ══════════════════════════════════════════════════════ -->
 <script>
-  // ── «Reptes» porta a l'últim repte visitat en aquest navegador ──
-  // (la clau la desa curs/capitols.js a cada pàgina de repte)
+  // ── «Capítols» i «Reptes» porten a l'última pàgina visitada en aquest navegador ──
+  // (les claus les desa curs/capitols.js a cada pàgina)
   (function() {
-    var id = null;
-    try { id = localStorage.getItem('geocat_ultim_repte'); } catch (_) {}
-    if (!id || !/^(10|[1-9])[abc]$/.test(id)) return;
-    document.querySelectorAll('.topbar-nav a[href="curs/repte-1a.html"]').forEach(function(a) {
-      a.setAttribute('href', 'curs/repte-' + id + '.html');
-    });
-  })();
-</script>
-<script>
-  // ── Botó de tema ──────────────────────────────────────
-  (function() {
-    var btn = document.getElementById('btn-theme');
-    if (!btn) return;
-
-    function getTheme() {
-      return document.body.classList.contains('light') ? 'light' : 'dark';
-    }
-    function applyTheme(t) {
-      if (t === 'light') {
-        document.body.classList.add('light');
-        document.body.classList.remove('dark');
-      } else {
-        document.body.classList.remove('light');
-        document.body.classList.add('dark');
-      }
-      btn.textContent = (t === 'light') ? '🌙' : '☀️';
-      try { localStorage.setItem('geocat-theme', t); } catch(_) {}
-    }
-
-    // Inicialitza icona
-    applyTheme(getTheme());
-
-    btn.addEventListener('click', function() {
-      applyTheme(getTheme() === 'light' ? 'dark' : 'light');
+    [['capitol', 'capitol-0', /^(10|[0-9])$/], ['repte', 'repte-1a', /^(10|[1-9])[abc]$/]].forEach(function(t) {
+      var ref = null;
+      try { ref = localStorage.getItem('geocat_ultim_' + t[0]); } catch (_) {}
+      if (ref && t[2].test(ref)) document.querySelector('.topbar-nav a[href="curs/' + t[1] + '.html"]')
+        .setAttribute('href', 'curs/' + t[0] + '-' + ref + '.html');
     });
   })();
 </script>
@@ -274,10 +197,10 @@
     try { actiu = actiu || sessionStorage.getItem('ggcat_revisio') === '1'; } catch (_) {}
     if (!actiu) return;
     var s = document.createElement('script');
-    s.src = 'curs/revisio.js';
+    s.src = 'curs/revisio.js?v=88daaa9e';
     document.head.appendChild(s);
   })();
 </script>
-<script src="footer.js"></script>
+<script src="footer.js?v=88daaa9e"></script>
 </body>
 </html>

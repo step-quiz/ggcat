@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Capítol 2 — Rectes i segments | Ggcat</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="curs.css">
+  <meta name="description" content="Capítol 2 de Ggcat: Rectes i segments. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Capítol 2 — Rectes i segments | Ggcat">
+  <meta property="og:description" content="Capítol 2 de Ggcat: Rectes i segments. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
+  <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
+  <link rel="stylesheet" href="curs.css?v=88daaa9e">
   <script src="https://www.geogebra.org/apps/deployggb.js"></script>
 </head>
 <body>
@@ -16,8 +22,9 @@
     <span class="logo-icon"></span>
     Ggcat
   </a>
-  <nav class="curs-nav">
-    <a href="capitol-1.html" class="active">Capítols</a>
+  <nav class="curs-nav" aria-label="Principal">
+    <a href="index.html">Índex</a>
+    <a href="capitol-0.html" class="active">Capítols</a>
     <a href="repte-1a.html">Reptes</a>
   </nav>
   <span class="curs-header-title">Capítol 2 — Rectes i segments</span>
@@ -47,7 +54,7 @@
       <!-- ─────────────────────────────────────────
            SECCIÓ 1 — Recta per dos punts
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Recta per dos punts: <code>Recta(A,B)</code></h2>
 
         <p>Una recta és un objecte geomètric que s'estén infinitament en les dues direccions. Per crear-la a GeoGebra, dones dos punts que la determinen:</p>
@@ -55,6 +62,8 @@
         <pre class="code-example">A=(1,1)
 B=(4,3)
 Recta(A,B)</pre>
+
+        <p class="eina"><img src="eines/recta.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Recta</strong>: clica A i després B.</span></p>
 
         <p>Observa com la recta passa pels dos punts i s'estén més enllà d'ells:</p>
 
@@ -73,7 +82,7 @@ f=Line(A,B)"
       <!-- ─────────────────────────────────────────
            SECCIÓ 2 — Segment
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Segment: <code>Segment(A,B)</code></h2>
 
         <p>Un segment és la part de la recta compresa entre dos punts. Té longitud definida i no s'estén més enllà dels extrems:</p>
@@ -81,6 +90,8 @@ f=Line(A,B)"
         <pre class="code-example">A=(-2,0)
 B=(3,2)
 Segment(A,B)</pre>
+
+        <p class="eina"><img src="eines/segment.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Segment</strong>: clica A i després B.</span></p>
 
         <p>Compara la recta i el segment — tots dos passen pels mateixos punts, però el segment té inici i final:</p>
 
@@ -101,7 +112,7 @@ s=Segment(A,B)"
       <!-- ─────────────────────────────────────────
            SECCIÓ 3 — Punt mig
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Punt mig: <code>PuntMitjà(A,B)</code></h2>
 
         <p>El punt mig és el punt equidistant dels dos extrems — cau exactament a la meitat del segment. GeoGebra el calcula automàticament:</p>
@@ -110,7 +121,9 @@ s=Segment(A,B)"
 B=(4,0)
 M=PuntMitjà(A,B)</pre>
 
-        <p>Si A i B són simètrics respecte l'eix Y, el punt mig és a l'origen:</p>
+        <p class="eina"><img src="eines/punt-mitja.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Punt mitjà o centre</strong>: clica A i després B, o bé el segment.</span></p>
+
+        <p>Aquí A i B són simètrics respecte de l'origen: per això el punt mig és (0, 0).</p>
 
         <div class="geogebra"
              data-commands="A=(-4,0)
@@ -128,12 +141,13 @@ M=Midpoint(A,B)"
       <!-- ─────────────────────────────────────────
            SECCIÓ 4 — Exploració lliure
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Exploració</h2>
 
         <p>Practica creant rectes, segments i punts mig en aquest widget lliure. Prova les tres ordres que has après:</p>
 
         <div class="geogebra"
+             data-tools="0 | 1 | 2 | 15 | 19"
              data-height="380">
         </div>
       </section>
@@ -142,9 +156,7 @@ M=Midpoint(A,B)"
       <!-- ─────────────────────────────────────────
            EXERCICI
            ───────────────────────────────────────── -->
-      <section class="chapter-section chapter-exercise">
-        <h2>Exercici</h2>
-
+      <section class="chapter-section" data-zona="exercici">
         <div class="exercise-enunciat">
           Tens el segment <strong>AB</strong> amb A=(−3, 0) i B=(3, 0) ja construïts. Crea el <strong>punt mig M</strong> del segment AB. Prem <strong>✓ Comprova</strong> quan acabis.
         </div>
@@ -154,14 +166,14 @@ M=Midpoint(A,B)"
 B=(3,0)
 s=Segment(A,B)"
              data-fixed="A,B,s"
+             data-tools="0 | 1 | 2 | 15 | 19"
              data-goal-id="cap-2-ex"
              data-height="400">
         </div>
       </section>
 
 
-      <section class="chapter-section">
-        <h2>Resum</h2>
+      <section class="chapter-section" data-zona="resum">
         <p>Has après tres ordres fonamentals: <code>Recta(A,B)</code> crea una recta infinita per dos punts; <code>Segment(A,B)</code> crea un segment entre dos punts; <code>PuntMitjà(A,B)</code> calcula el punt de la meitat. Les rectes s'anomenen amb lletres minúscules i els punts amb majúscules.</p>
       </section>
 
@@ -179,19 +191,21 @@ s=Segment(A,B)"
   </main>
 </div>
 
-<script src="glossari-data.js"></script>
-<script src="glossari-exemples.js"></script>
-<script src="geovalidator.js"></script>
-<script src="validators.js"></script>
-<script src="progress.js"></script>
-<script src="capitols.js"></script>
+<script src="glossari-data.js?v=88daaa9e"></script>
+<script src="glossari-exemples.js?v=88daaa9e"></script>
+<script src="geovalidator.js?v=88daaa9e"></script>
+<script src="validators.js?v=88daaa9e"></script>
+<script src="progress.js?v=88daaa9e"></script>
+<script src="reptes-data.js?v=88daaa9e"></script>
+<script src="ordres.js?v=88daaa9e"></script>
+<script src="construccio.js?v=88daaa9e"></script>
+<script src="capitols.js?v=88daaa9e"></script>
+<script src="../footer.js?v=88daaa9e"></script>
 <script>
-  injectCursLogo();
   renderSidebar(2);
   renderSimuladors();
   initSidebarToggle();
 </script>
 
-<script src="../footer.js"></script>
 </body>
 </html>

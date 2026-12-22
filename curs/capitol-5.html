@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Capítol 5 — Construccions clàssiques I | Ggcat</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="curs.css">
+  <meta name="description" content="Capítol 5 de Ggcat: Construccions clàssiques I. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Capítol 5 — Construccions clàssiques I | Ggcat">
+  <meta property="og:description" content="Capítol 5 de Ggcat: Construccions clàssiques I. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
+  <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
+  <link rel="stylesheet" href="curs.css?v=88daaa9e">
   <script src="https://www.geogebra.org/apps/deployggb.js"></script>
 </head>
 <body>
@@ -16,8 +22,9 @@
     <span class="logo-icon"></span>
     Ggcat
   </a>
-  <nav class="curs-nav">
-    <a href="capitol-1.html" class="active">Capítols</a>
+  <nav class="curs-nav" aria-label="Principal">
+    <a href="index.html">Índex</a>
+    <a href="capitol-0.html" class="active">Capítols</a>
     <a href="repte-1a.html">Reptes</a>
   </nav>
   <span class="curs-header-title">Capítol 5 — Construccions clàssiques I</span>
@@ -47,32 +54,31 @@
       <!-- ─────────────────────────────────────────
            SECCIÓ 1 — Mediatriu
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Mediatriu d'un segment: <code>Mediatriu(A,B)</code></h2>
 
         <p>La <strong>mediatriu</strong> d'un segment és la recta perpendicular al segment que passa exactament pel seu punt mig. Tots els punts de la mediatriu són equidistants dels dos extrems del segment:</p>
 
-        <pre class="code-example">A=(-3,0)
-B=(3,0)
-Mediatriu(A,B)</pre>
-
-        <div class="geogebra"
-             data-commands="A=(-3,0)
+        <pre class="code-example" data-prova="Canvia A i B perquè la mediatriu sigui horitzontal.">A=(-3,0)
 B=(3,0)
 s=Segment(A,B)
-m=PerpendicularBisector(A,B)"
+Mediatriu(A,B)</pre>
+
+        <p class="eina"><img src="eines/mediatriu.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Mediatriu</strong>: clica A i després B, o bé el segment.</span></p>
+
+        <div class="geogebra"
              data-readonly="true"
              data-height="380">
         </div>
 
-        <p>La mediatriu d'un segment horitzontal és una recta vertical que passa per l'origen. Prova d'arrossegar A o B i veuràs com la mediatriu s'actualitza.</p>
+        <p>La mediatriu d'un segment horitzontal és una recta vertical que passa pel punt mig del segment. Prova d'arrossegar A o B i veuràs com la mediatriu s'actualitza.</p>
       </section>
 
 
       <!-- ─────────────────────────────────────────
            SECCIÓ 2 — Perpendicular
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Recta perpendicular: <code>Perpendicular(A,f)</code></h2>
 
         <p>L'ordre <code>Perpendicular(A,f)</code> crea la recta que passa pel punt A i és perpendicular a la recta f:</p>
@@ -82,6 +88,8 @@ C=(0,0)
 f=Recta(B,C)
 A=(1,2)
 Perpendicular(A,f)</pre>
+
+        <p class="eina"><img src="eines/perpendicular.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Recta perpendicular</strong>: clica el punt A i després la recta f.</span></p>
 
         <div class="geogebra"
              data-commands="B=(4,0)
@@ -100,7 +108,7 @@ p=PerpendicularLine(A,f)"
       <!-- ─────────────────────────────────────────
            SECCIÓ 3 — Bisectriu d'angle
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Bisectriu d'angle: <code>Bisectriu(f,g)</code></h2>
 
         <p>La <strong>bisectriu</strong> d'un angle és la semirecta que divideix l'angle en dues parts iguals. L'ordre <code>Bisectriu(f,g)</code> rep dues rectes que es creuen i retorna les dues bisectrius (de l'angle i del seu suplement):</p>
@@ -108,6 +116,8 @@ p=PerpendicularLine(A,f)"
         <pre class="code-example">f=Recta((0,0),(4,2))
 g=Recta((0,0),(2,-3))
 Bisectriu(f,g)</pre>
+
+        <p class="eina"><img src="eines/bisectriu.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Bisectriu</strong>: clica les dues rectes.</span></p>
 
         <div class="geogebra"
              data-commands="f=Line((0,0),(4,2))
@@ -124,7 +134,7 @@ b=AngleBisector(f,g)"
       <!-- ─────────────────────────────────────────
            SECCIÓ 3b — Bisectriu d'un angle donat per tres punts
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Bisectriu d'un angle donat per tres punts: <code>Bisectriu(A,B,C)</code></h2>
 
         <p>Sovint l'angle no ve donat per dues rectes, sinó per tres punts: un a cada costat i el vèrtex al mig. <code>Bisectriu(A,B,C)</code> dona la bisectriu de l'angle ABC, el que té el vèrtex a B. Ara GeoGebra en dona només una:</p>
@@ -133,6 +143,8 @@ b=AngleBisector(f,g)"
 B=(1,0)
 C=(2,4)
 Bisectriu(A,B,C)</pre>
+
+        <p class="eina"><img src="eines/bisectriu.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Bisectriu</strong>: clica A, B i C, amb el vèrtex al mig.</span></p>
 
         <div class="geogebra"
              data-commands="A=(5,2)
@@ -149,13 +161,42 @@ b=AngleBisector(A,B,C)"
         <p>L'ordre de les lletres importa: el vèrtex sempre va al mig. Si escrius <code>Bisectriu(B,A,C)</code>, GeoGebra parteix l'angle que té el vèrtex a A. Arrossega A o C i mira com la bisectriu sempre parteix l'angle en dues meitats iguals.</p>
       </section>
 
+
       <!-- ─────────────────────────────────────────
-           SECCIÓ 4 — Combinació
+           SECCIÓ 4 — Intersecció
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
+        <h2>Punt on es tallen dues rectes: <code>Intersecció(f,g)</code></h2>
+
+        <p>Moltes construccions acaben marcant el punt on es tallen dues rectes. Aquí, les mediatrius de dos costats d'un triangle:</p>
+
+        <pre class="code-example" data-prova="Posa C a (0, 4): ara l'angle A és recte. On cau O?">A=(0,0)
+B=(6,0)
+C=(2,4)
+t=Polígon(A,B,C)
+m=Mediatriu(A,B)
+n=Mediatriu(B,C)
+O=Intersecció(m,n)</pre>
+
+        <p class="eina"><img src="eines/interseccio.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Intersecció</strong>: clica les dues rectes, o bé el lloc on es tallen.</span></p>
+
+        <div class="geogebra"
+             data-readonly="true"
+             data-view="-1 7 -2 5"
+             data-height="380">
+        </div>
+
+        <p>El punt O és a la mediatriu m: és a la mateixa distància de A que de B. També és a la mediatriu n: és a la mateixa distància de B que de C. Per tant, és igual de lluny dels tres vèrtexs.</p>
+      </section>
+
+
+      <!-- ─────────────────────────────────────────
+           SECCIÓ 5 — Combinació
+           ───────────────────────────────────────── -->
+      <section class="chapter-section" data-zona="teoria">
         <h2>Combinació de construccions</h2>
 
-        <p>Les tres construccions es poden combinar. Per exemple, les tres mediatrius d'un triangle es tallen en un sol punt: el <strong>circumcentre</strong>.</p>
+        <p>Les construccions es poden combinar. Per exemple, les tres mediatrius d'un triangle es tallen en un sol punt: el <strong>circumcentre</strong>.</p>
 
         <div class="geogebra"
              data-commands="A=(0,4)
@@ -176,9 +217,7 @@ m3=PerpendicularBisector(A,C)"
       <!-- ─────────────────────────────────────────
            EXERCICI
            ───────────────────────────────────────── -->
-      <section class="chapter-section chapter-exercise">
-        <h2>Exercici</h2>
-
+      <section class="chapter-section" data-zona="exercici">
         <div class="exercise-enunciat">
           Tens el segment <strong>AB</strong> amb A=(−3, 0) i B=(3, 0) ja construïts. Crea la <strong>mediatriu</strong> del segment AB. Prem <strong>✓ Comprova</strong> quan acabis.
         </div>
@@ -188,15 +227,16 @@ m3=PerpendicularBisector(A,C)"
 B=(3,0)
 s=Segment(A,B)"
              data-fixed="A,B,s"
+             data-tools="0 | 1 | 19 | 5 | 8 | 4 | 9"
              data-goal-id="cap-5-ex"
              data-height="420">
         </div>
       </section>
 
 
-      <section class="chapter-section">
-        <h2>Resum</h2>
-        <p>Les construccions clàssiques, cadascuna amb una sola ordre: <code>Mediatriu(A,B)</code> — recta perpendicular al segment que passa pel punt mig; <code>Perpendicular(A,f)</code> — recta per un punt perpendicular a una recta donada; <code>Bisectriu(f,g)</code> — les dues rectes que parteixen per la meitat els angles entre f i g; <code>Bisectriu(A,B,C)</code> — la bisectriu de l'angle ABC, amb el vèrtex B al mig.</p>
+      <section class="chapter-section" data-zona="resum">
+        <p>Les construccions clàssiques, cadascuna amb una sola ordre: <code>Mediatriu(A,B)</code> — recta perpendicular al segment que passa pel punt mig; <code>Perpendicular(A,f)</code> — recta per un punt perpendicular a una recta donada; <code>Bisectriu(f,g)</code> — les dues rectes que parteixen per la meitat els angles entre f i g; <code>Bisectriu(A,B,C)</code> — la bisectriu de l'angle ABC, amb el vèrtex B al mig; <code>Intersecció(f,g)</code> — el punt on es tallen f i g.</p>
+        <p class="ara-pots" data-reptes="5a 6a 7a 5b"></p>
       </section>
 
 
@@ -213,19 +253,21 @@ s=Segment(A,B)"
   </main>
 </div>
 
-<script src="glossari-data.js"></script>
-<script src="glossari-exemples.js"></script>
-<script src="geovalidator.js"></script>
-<script src="validators.js"></script>
-<script src="progress.js"></script>
-<script src="capitols.js"></script>
+<script src="glossari-data.js?v=88daaa9e"></script>
+<script src="glossari-exemples.js?v=88daaa9e"></script>
+<script src="geovalidator.js?v=88daaa9e"></script>
+<script src="validators.js?v=88daaa9e"></script>
+<script src="progress.js?v=88daaa9e"></script>
+<script src="reptes-data.js?v=88daaa9e"></script>
+<script src="ordres.js?v=88daaa9e"></script>
+<script src="construccio.js?v=88daaa9e"></script>
+<script src="capitols.js?v=88daaa9e"></script>
+<script src="../footer.js?v=88daaa9e"></script>
 <script>
-  injectCursLogo();
   renderSidebar(5);
   renderSimuladors();
   initSidebarToggle();
 </script>
 
-<script src="../footer.js"></script>
 </body>
 </html>

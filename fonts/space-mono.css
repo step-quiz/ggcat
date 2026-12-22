@@ -1,0 +1,14 @@
+/* Space Mono, la lletra del web, servida des d'aquí: cap visita no passa per Google Fonts.
+   Només els caràcters llatins (hi ha tots els del català). Llicència: OFL.txt. */
+@font-face {
+  font-family: 'Space Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('space-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-weight: 700;
+  font-display: swap;
+  src: url('space-mono-700.woff2') format('woff2');
+}

@@ -93,7 +93,7 @@ var GLOSSARI_HTML = `
           <p class="glossari-hint">Les funcions es defineixen amb la sintaxi <code>f(x) = expressió</code></p>
           <div class="glossari-grid">
             <code>f(x)=x^2-3</code><span>Defineix la funció quadràtica f</span>
-            <code>f(x)=2x+1</code><span>Defineix la funció lineal f</span>
+            <code>f(x)=2x+1</code><span>Defineix la funció afí f</span>
             <code>Intersecció(f,g)</code><span>Punts d'intersecció de dues corbes</span>
             <code>Intersecció(f,EixX)</code><span>Zeros de la funció f</span>
             <code>Arrel(f,a,b)</code><span>Zero de f en l'interval [a,b]</span>

@@ -2,36 +2,24 @@
   "type": "repte",
   "id": "7a",
   "titol": "Perpendicular i peu",
-  "difficulty": "facil",
-  "prev": {
-    "url": "repte-6c.html",
-    "label": "Repte anterior"
-  },
-  "next": {
-    "url": "repte-7b.html",
-    "label": "Repte següent"
-  },
-  "hint": "<p>Escriu <code>Perpendicular(P, f)</code> per crear la recta perpendicular a f que passa per P. Després escriu <code>Intersecció(f, g)</code> (on <code>g</code> és el nom de la perpendicular) per marcar el peu. El punt d'intersecció apareixerà sobre f.</p>",
   "sections": [
     {
-      "parts": [
-        {
-          "h2": "Objectiu",
-          "body": "<p>La recta <strong>f</strong> i el punt <strong>P = (3, 4)</strong> ja estan construïts. Crea la <strong>recta perpendicular a f</strong> que passi per P. Marca el <strong>punt d'intersecció</strong> entre f i la perpendicular (el \"peu\" de la perpendicular).</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a href=\"https://compas.step-quiz.net/#E3\">repte «Perpendicular per un punt de la recta» de Regle i compàs</a>.</p>"
-        },
-        {
-          "h2": "Widget",
-          "simulador": {
-            "commands": "f=Line((0,0),(4,1))\nP=(3,4)",
-            "fixed": "f,P",
-            "tools": "0 | 1 5 | 2 | 4",
-            "view": "-2 8 -1 5",
-            "goalId": "repte-7a",
-            "height": 440
-          },
-          "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>"
-        }
-      ]
+      "zona": "objectiu",
+      "body": "<p>La recta <strong>f</strong> i el punt <strong>P = (3, 4)</strong> ja estan construïts. Crea la <strong>recta perpendicular a f</strong> que passi per P. Marca el <strong>punt d'intersecció</strong> entre f i la perpendicular (el \"peu\" de la perpendicular).</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a target=\"_blank\" rel=\"noopener\" href=\"https://compas.step-quiz.net/#E4\">repte «Perpendicular des d’un punt de fora» de Regle i compàs</a>.</p>"
+    },
+    {
+      "zona": "exercici",
+      "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>",
+      "simulador": {
+        "commands": "f=Line((0,0),(4,1))\nP=(3,4)",
+        "fixed": "f,P",
+        "tools": "0 | 1 5 | 2 | 4",
+        "view": "-2 8 -1 5",
+        "goalId": "repte-7a",
+        "height": 440
+      }
     }
-  ]
+  ],
+  "hint": "<p>Escriu <code>Perpendicular(P, f)</code> per crear la recta perpendicular a f que passa per P. Després escriu <code>Intersecció(f, g)</code> (on <code>g</code> és el nom de la perpendicular) per marcar el peu. El punt d'intersecció apareixerà sobre f.</p>",
+  "perque": "<p>El peu és el punt de f que és més a prop de P. Per això la distància d'un punt a una recta es mesura sempre en perpendicular.</p>"
 }

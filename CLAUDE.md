@@ -30,18 +30,30 @@ repositori, si n'hi ha més avall, manen sobre aquestes quan diuen una altra cos
 
 ## Aquest repositori
 
-**Ggcat.** Llegeix primer:
+**Ggcat**, a GeoGebra course in Catalan. Read, in this order:
 
-- [`README.md`](README.md)
-- [`TODO.md`](TODO.md)
-- [`REPTES_SPECIFICATION.md`](REPTES_SPECIFICATION.md)
-- [`tools/README.md`](tools/README.md)
+- [`README.md`](README.md): map of the repository, behaviour, tests.
+- [`HANDOUT.md`](HANDOUT.md): how the site works inside, facts about the GeoGebra applet, how to test it.
+- [`TODO.md`](TODO.md): invariants, decisions the owner has closed, pending work.
+- [`REPTES_SPECIFICATION.md`](REPTES_SPECIFICATION.md): only to touch a challenge.
+- [`tools/README.md`](tools/README.md): the generator and the format of a challenge.
 
-Proves (des de l'arrel del repositori):
+[`HISTORY.md`](HISTORY.md) is the record of finished work: not needed.
+
+Rules of this repository:
+
+- After touching a JSON of `tools/pages/`, a CSS or a JS: `node tools/generate-pages.js`. Never edit `curs/repte-*.html` or
+  `curs/reptes-data.js` by hand.
+- When the look or the behaviour changes, update `README.md`, `HANDOUT.md` and, if it applies, `TODO.md`, and add a block to
+  `HISTORY.md`, in the same delivery. Every `.md` is written in English for an AI reader.
+- The student is 12 to 16 years old: short sentences, and few options at a time.
+- The owner never puts links to his own forms in a project.
+
+Tests (from the root):
 
 ```
 node tools/generate-pages.js --comprova
-node test-validators.js
-node test-glossari.js
-node test-revisio.js
+for t in test-*.js; do node "$t" || break; done
 ```
+
+With the real GeoGebra: `node tools/prova-e2e.js` (`HANDOUT.md`, section 3).

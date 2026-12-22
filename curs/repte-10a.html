@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Repte 10A — Polígon dinàmic | Ggcat</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="curs.css">
+  <meta name="description" content="Repte 10A de Ggcat: Polígon dinàmic. Es construeix amb GeoGebra al navegador i es comprova a l'instant.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Repte 10A — Polígon dinàmic | Ggcat">
+  <meta property="og:description" content="Repte 10A de Ggcat: Polígon dinàmic. Es construeix amb GeoGebra al navegador i es comprova a l'instant.">
+  <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
+  <link rel="stylesheet" href="curs.css?v=88daaa9e">
   <script src="https://www.geogebra.org/apps/deployggb.js"></script>
 </head>
 <body>
@@ -16,8 +22,9 @@
     <span class="logo-icon"></span>
     Ggcat
   </a>
-  <nav class="curs-nav">
-    <a href="capitol-1.html">Capítols</a>
+  <nav class="curs-nav" aria-label="Principal">
+    <a href="index.html">Índex</a>
+    <a href="capitol-0.html">Capítols</a>
     <a href="repte-1a.html" class="active">Reptes</a>
   </nav>
   <span class="curs-header-title">Repte 10A — Polígon dinàmic</span>
@@ -37,11 +44,11 @@
       <h1>Polígon dinàmic</h1>
     </header>
 
-    <section class="chapter-section">
-      <h2>Objectiu</h2>
+    <section class="chapter-section" data-zona="objectiu">
 <p>Crea un lliscador <strong>n</strong> que vagi de 3 a 12, d'un en un. Dibuixa un <strong>polígon regular de n costats</strong>. Quan moguis el lliscador, el polígon ha de canviar: de triangle a dodecàgon.</p>
+    </section>
 
-      <h2>Widget</h2>
+    <section class="chapter-section" data-zona="exercici">
 <p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>
 
       <div class="geogebra"
@@ -53,10 +60,11 @@
       </div>
     </section>
 
-    <details class="pista">
-      <summary>💡 Pista</summary>
-      <p>Amb l'eina «Punt lliscant», fes clic a la vista i posa-hi nom n, mínim 3, màxim 12 i increment 1 (<code>n = PuntLliscant(3, 12, 1)</code>). Crea dos punts A i B. Amb «Polígon regular», fes clic a A i a B i, on demana el nombre de vèrtexs, escriu <code>n</code> (<code>Polígon(A, B, n)</code>).</p>
-    </details>
+    <template class="perque"><p>Amb <code>Polígon(A, B, n)</code> no guardes un dibuix, sinó una relació: cada vegada que canvia n, GeoGebra torna a construir el polígon. Com més costats té, més s'assembla a una circumferència.</p></template>
+
+    <section class="chapter-section" data-zona="pista">
+<p>Amb l'eina «Punt lliscant», fes clic a la vista i posa-hi nom n, mínim 3, màxim 12 i increment 1 (<code>n = PuntLliscant(3, 12, 1)</code>). Crea dos punts A i B. Amb «Polígon regular», fes clic a A i a B i, on demana el nombre de vèrtexs, escriu <code>n</code> (<code>Polígon(A, B, n)</code>).</p>
+    </section>
 
     <nav class="chapter-nav">
       <a href="repte-9c.html" class="btn-nav btn-nav--prev">Repte anterior</a>
@@ -66,15 +74,17 @@
   </main>
 </div>
 
-<script src="glossari-data.js"></script>
-<script src="glossari-exemples.js"></script>
-<script src="geovalidator.js"></script>
-<script src="validators.js"></script>
-<script src="progress.js"></script>
-<script src="capitols.js"></script>
-<script src="../footer.js"></script>
+<script src="glossari-data.js?v=88daaa9e"></script>
+<script src="glossari-exemples.js?v=88daaa9e"></script>
+<script src="geovalidator.js?v=88daaa9e"></script>
+<script src="validators.js?v=88daaa9e"></script>
+<script src="progress.js?v=88daaa9e"></script>
+<script src="reptes-data.js?v=88daaa9e"></script>
+<script src="ordres.js?v=88daaa9e"></script>
+<script src="construccio.js?v=88daaa9e"></script>
+<script src="capitols.js?v=88daaa9e"></script>
+<script src="../footer.js?v=88daaa9e"></script>
 <script>
-  injectCursLogo();
   renderReptesSidebar('10a');
   renderSimuladors();
   initSidebarToggle();

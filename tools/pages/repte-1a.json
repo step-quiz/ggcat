@@ -2,31 +2,23 @@
   "type": "repte",
   "id": "1a",
   "titol": "Triangle equilàter",
-  "difficulty": "facil",
-  "next": {
-    "url": "repte-1b.html",
-    "label": "Repte següent"
-  },
-  "hint": "<p>Crea els punts <code>A=(0,0)</code> i <code>B=(4,0)</code>. Amb l'eina «Polígon regular», fes clic a A, després a B i indica 3 vèrtexs. Amb la barra d'entrada: <code>Polígon(A, B, 3)</code>.</p>",
   "sections": [
     {
-      "parts": [
-        {
-          "h2": "Objectiu",
-          "body": "<p>Construeix un <strong>triangle equilàter de costat 4</strong> amb un vèrtex a l'origen <strong>(0, 0)</strong> i un altre a <strong>(4, 0)</strong>.</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a href=\"https://compas.step-quiz.net/#E1\">repte «Triangle equilàter» de Regle i compàs</a>.</p>"
-        },
-        {
-          "h2": "Widget",
-          "simulador": {
-            "commands": "",
-            "fixed": "",
-            "tools": "0 | 1 | 15 | 16 51",
-            "goalId": "repte-1a",
-            "height": 440
-          },
-          "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>"
-        }
-      ]
+      "zona": "objectiu",
+      "body": "<p>Construeix un <strong>triangle equilàter de costat 4</strong> amb un vèrtex a l'origen <strong>(0, 0)</strong> i un altre a <strong>(4, 0)</strong>.</p><p class=\"altre-web\">El mateix tema sense eines fetes, només amb regle i compàs: <a target=\"_blank\" rel=\"noopener\" href=\"https://compas.step-quiz.net/#E1\">repte «Triangle equilàter» de Regle i compàs</a>.</p>"
+    },
+    {
+      "zona": "exercici",
+      "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>",
+      "simulador": {
+        "commands": "",
+        "fixed": "",
+        "tools": "0 | 1 | 15 | 16 51",
+        "goalId": "repte-1a",
+        "height": 440
+      }
     }
-  ]
+  ],
+  "hint": "<p>Crea els punts <code>A=(0,0)</code> i <code>B=(4,0)</code>. Amb l'eina «Polígon regular», fes clic a A, després a B i indica 3 vèrtexs. Amb la barra d'entrada: <code>Polígon(A, B, 3)</code>.</p>",
+  "perque": "<p>El tercer vèrtex és a distància 4 dels altres dos: és on es tallen les dues circumferències de radi 4 amb centre a cada extrem. Amb els tres costats iguals, els tres angles també ho són: 180° : 3 = 60°.</p>"
 }

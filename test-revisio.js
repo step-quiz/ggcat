@@ -31,7 +31,7 @@ const igual = (nom, a, b) => test(nom, JSON.stringify(a) === JSON.stringify(b), 
 // ── Càrrega: revisio.js sense document no arrenca; de l'analitzador, només el nucli ──
 const ctx = vm.createContext({});
 vm.runInContext(llegeix('curs', 'revisio.js'), ctx);
-const { REV, FORMULARI_URL } = vm.runInContext('({ REV: GGCAT_REVISIO, FORMULARI_URL })', ctx);
+const REV = vm.runInContext('GGCAT_REVISIO', ctx);
 
 const html = llegeix('tools', 'analitzador-respostes.html');
 const nucli = (html.match(/<script id="nucli">([\s\S]*?)<\/script>/) || [])[1] || '';
@@ -41,7 +41,7 @@ const N = vm.runInContext(nucli + '\nNucli', vm.createContext({ TextDecoder, Blo
 // ── 1. Les activitats de l'analitzador són les de les pàgines ──
 const net = s => s.replace(/<[^>]+>/g, '').replace(/&#39;|&apos;/g, '\'').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const reals = [];
-for (let n = 1; fs.existsSync(path.join(__dirname, 'curs', 'capitol-' + n + '.html')); n++) {
+for (let n = 0; fs.existsSync(path.join(__dirname, 'curs', 'capitol-' + n + '.html')); n++) {
   let k = 0;
   llegeix('curs', 'capitol-' + n + '.html').replace(/<!--[\s\S]*?-->/g, '').split(/<section class="chapter-section/).slice(1).forEach(sec => {
     const h2 = net((sec.match(/<h2>([\s\S]*?)<\/h2>/) || [])[1] || '');
@@ -51,8 +51,10 @@ for (let n = 1; fs.existsSync(path.join(__dirname, 'curs', 'capitol-' + n + '.ht
     });
   });
 }
-const cap = vm.runInNewContext(llegeix('curs', 'capitols.js').match(/var REPTES_DATA = (\[[\s\S]*?\n\]);/)[1]);
-cap.forEach(r => reals.push([r.goalId, r.titol, 'repte']));
+const reptes = vm.runInNewContext(llegeix('curs', 'reptes-data.js') + '\nREPTES_DATA');
+reptes.forEach(r => reals.push([r.goalId, r.titol, 'repte']));
+const NOMS = vm.runInNewContext(llegeix('curs', 'capitols.js').match(/var CAPITOLS_DATA = (\[[\s\S]*?\n\]);/)[1]).map(c => c.titol);
+igual('els noms dels capítols', N.CAPITOLS, NOMS);
 test('mateix nombre d\'activitats', N.ACTIVITATS.length === reals.length, N.ACTIVITATS.length + ' a l\'analitzador, ' + reals.length + ' a les pàgines');
 reals.forEach((a, i) => igual('activitat ' + a[0], N.ACTIVITATS[i], a));
 if (JSON.stringify(N.ACTIVITATS) !== JSON.stringify(reals))
@@ -230,12 +232,17 @@ const pagines = ['index.html', ...fs.readdirSync(path.join(__dirname, 'curs')).f
 pagines.forEach(f => test(f + ' no carrega revisio.js directament', !/<script[^>]+src="[^"]*revisio\.js/.test(llegeix(f))));
 [['curs/capitols.js', 'revisio.js'], ['index.html', 'curs/revisio.js']].forEach(([f, src]) => {
   const s = llegeix(f), bloc = (s.match(/\(function\(\) \{\s*var actiu = [\s\S]*?\}\)\(\);/) || [])[0] || '';
-  const prova = (search, desat) => { const posats = []; vm.runInNewContext(bloc, { location: { search }, sessionStorage: { getItem: () => desat }, document: { createElement: () => ({}), head: { appendChild: e => posats.push(e.src) } } }); return posats.join(); };
+  const prova = (search, desat) => {
+    const posats = [], script = { src: 'https://ggcat.step-quiz.net/curs/capitols.js?v=12ab34cd' };
+    vm.runInNewContext(bloc, { location: { search }, sessionStorage: { getItem: () => desat },
+      document: { currentScript: script, createElement: () => ({}), head: { appendChild: e => posats.push(e.src) } } });
+    return posats.join().replace(/\?v=\w+$/, '');
+  };
   test(f + ': sense paràmetre, res', prova('', null) === '' && prova('?debug=1', null) === '');
   test(f + ': amb ?revisio=1, revisio.js', prova('?revisio=1', null) === src, prova('?revisio=1', null));
   test(f + ': amb el mode ja actiu, revisio.js', prova('', '1') === src);
 });
-test('FORMULARI_URL és buida o d\'un formulari de Google', FORMULARI_URL === '' || /^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(FORMULARI_URL), FORMULARI_URL);
+test('cap enllaç a un formulari de Google', !/docs\.google\.com|forms\.gle/.test(llegeix('curs', 'revisio.js')));
 
 // ── 4 bis. El .xlsx es llegeix de manera asíncrona ──
 (async () => {

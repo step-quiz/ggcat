@@ -1,152 +1,97 @@
 # Ggcat
 
-Aprendre GeoGebra en català — curs interactiu al navegador.
+GeoGebra course in Catalan for secondary students (12–16), in the browser: <https://ggcat.step-quiz.net>. Chapters 0–10, with examples and a self-checked exercise each, and 30 self-checked challenges in a grid of 10 themes × 3 levels.
 
-## Què és
+Static HTML + CSS + JavaScript, no build and no server. GeoGebra is always loaded from `geogebra.org`; when it cannot be reached, each applet says so and offers to reload.
 
-Ggcat és un curs de geometria interactiva amb GeoGebra, pensat per a estudiants d'ESO i Batxillerat. Inclou capítols guiats i reptes amb validació automàtica. Tot funciona directament al navegador, sense instal·lació ni comptes. Per a la pràctica lliure, l'alumne pot fer servir directament la seva instal·lació preferida de GeoGebra (web, escriptori o mòbil).
+> This file is for an AI assistant that starts cold, like every `.md` here. Order: `CLAUDE.md` (rules) → this file (map) → `HANDOUT.md` (how it works inside, facts about the applet, testing) → `TODO.md` (closed decisions, pending work). `REPTES_SPECIFICATION.md` only to touch a challenge, `tools/README.md` only for the generator, `HISTORY.md` only for the reason behind an old decision. Everything the student sees is in Catalan.
 
-## Com obrir-lo
-
-Obre `index.html` al navegador. Des d'allà pots accedir a:
-- **Capítols** (`curs/capitol-1.html` ... `capitol-10.html`) — Lliçons guiades amb widgets interactius i un exercici final validat ✓/✗.
-- **Reptes** (`curs/repte-1a.html` ... ) — Exercicis amb validació automàtica ✓/✗, ordenats en una graella de
-  10 temes × 3 nivells (A fàcil, B mitjà, C difícil). El repte 3B és `curs/repte-3b.html`.
-
-Cal connexió a internet per carregar GeoGebra des del CDN (`geogebra.org`). Si no s'hi pot connectar, cada
-widget ho diu (amb un botó per tornar a carregar la pàgina) en lloc de quedar-se a «carregant…».
-
-## Regle i compàs
-
-Set reptes tenen el mateix tema que un repte de [Regle i compàs](https://compas.step-quiz.net) (1A, 3C, 4B, 5A, 5C, 6A i 7A). Aquí es fan amb les eines de GeoGebra; allà, només amb regle i compàs, sense eines fetes. Cada un d'aquests reptes acaba l'objectiu amb un enllaç al de Regle i compàs, i Regle i compàs hi enllaça a la tornada (vegeu `REPTES_SPECIFICATION.md`, secció 5).
-
-## Estructura
+## Map
 
 ```
 index.html              Landing page
-style.css               Estils compartits (topbar, botons, temes)
+404.html                Unknown addresses (absolute links: it is served from any depth)
+_redirects              Cloudflare Pages: legacy challenges, internal documents
+style.css               Landing page and 404.html
+favicon.svg             The logo: tab icon and headers
+compartir.png           Open Graph picture (1200 × 630)
+footer.js               Authorship and licence footer, hand-kept copy of the step-quiz-commons one
+fonts/                  Space Mono (SIL OFL), served from here so that no request goes to Google
 curs/
-  index.html            Índex del curs (llista de capítols i graella de reptes)
-  capitol-N.html        10 capítols del curs
-  repte-<tema><nivell>.html   Reptes de la graella (repte-1a.html … repte-10c.html): tots 30. Es generen
-                        amb tools/generate-pages.js a partir de tools/pages/*.json: no s'editen a mà
-  curs.css              Estils del curs
-  capitols.js           Dades, sidebar, injecció de widgets, glossari
-  progress.js           Progrés de l'alumne (fitxer comú; clau geocat_progress)
-  geovalidator.js       Llibreria d'assertions geomètriques (objecte GV)
-  validators.js         Mapa goalId → funció validadora per a cada exercici
-  glossari-data.js      Contingut HTML del glossari d'ordres
-  debug-tester.js       Test end-to-end del botó «Comprova» (curs/index.html?debug=1)
-  revisio.js            Mode revisió per a professorat (?revisio=1): només es carrega en aquest mode
-  edit.html             Editor de revisió del text dels capítols (vegeu més avall)
-tools/                  Generador de pàgines JSON → HTML i el seu invers (vegeu tools/README.md)
-  analitzador-respostes.html  Llegeix les respostes del mode revisió i en treu conclusions
-REPTES_SPECIFICATION.md Especificació dels reptes: graella de 10 temes × 3 nivells (30 reptes)
-TODO.md                 Pla de treball i tasques pendents
-GeoCat-30Reptes.docx    Esborrany original de la graella (obsolet: mana REPTES_SPECIFICATION.md)
-test-validators.js      Test Node dels validators amb una API de GeoGebra simulada
-test-debug-tester-logic.js  Test Node de la lògica de debug-tester.js
-test-revisio.js         Test Node del mode revisió i de l'analitzador de respostes
+  index.html            Course index: chapters and grid of challenges
+  capitol-N.html        Chapters 0–10. <main> is written by hand; the rest comes from the generator
+  repte-<id>.html       GENERATED from tools/pages/*.json
+  reptes-data.js        GENERATED: TEMES_DATA, REPTES_DATA
+  curs.css              Styles of the course
+  capitols.js           Interface: sidebar, zones, applets, «Comprova», glossary
+  validators.js         VALIDATORS[goalId]: true, or a Catalan sentence that says what is missing
+  geovalidator.js       GV: helpers for the validators
+  construccio.js        The student's construction: saved in the browser, and inside a link
+  ordres.js             Editable box of commands (glossary and «Prova-ho»)
+  passos.js             The six steps of chapter 0
+  glossari-data.js      Glossary contents
+  glossari-exemples.js  One example per glossary word; Catalan → English command names
+  progress.js           Student progress (shared file, read-only here)
+  revisio.js            Review mode (?revisio=1)
+  debug-tester.js       End-to-end tester (curs/index.html?debug=1)
+  edit.html             Internal editor for the text of the chapters; «Descarrega» gives the corrected HTML
+  eines/*.svg           Icons of the GeoGebra tools, drawn for this course
+tools/                  Generator, end-to-end runner, answer analyser (tools/README.md)
+test-*.js               Node tests, no dependencies
 ```
 
-## Proves
+## Behaviour
 
-- `node tools/generate-pages.js --comprova` — comprova que les pàgines descrites a
-  `tools/pages/*.json` són les que hi ha a `curs/`. GitHub ho fa a cada canvi
-  (`.github/workflows/tests.yml`, juntament amb la sintaxi de tots els fitxers JS i els dos
-  tests de sota).
-- `node test-validators.js` — comprova els validadors dels 30 reptes i dels 10 exercicis dels
-  capítols amb una API de GeoGebra simulada: per a cada un, l'escena inicial, una solució correcta
-  i una d'incorrecta, i en alguns casos altres solucions correctes i errors típics (210
-  comprovacions). Cada validador torna `true` o una frase que diu a l'alumne què li falta; el test
-  escriu totes aquestes frases, i és la manera de revisar-les. El simulacre fa servir els tipus d'objecte reals de GeoGebra (`circle`,
-  `triangle`, `quadrilateral`…) i calcula de debò `Distance`, `ArePerpendicular` i
-  `AreParallel` a partir dels punts. GitHub també ho executa a cada canvi.
-- `node test-debug-tester-logic.js` — la lògica del provador end-to-end.
-- `node test-glossari.js` — cada paraula del glossari té el seu exemple, i la traducció de les ordres
-  al nom anglès que entén GeoGebra no deixa cap ordre sense traduir. Que GeoGebra accepti cada exemple
-  es comprova al navegador: a la consola d'una pàgina del curs, `GLOSSARI_PROVA_TOTS(console.log)`.
-  Resultat del 12/11/2026: 54 exemples, cap error.
-- `node test-revisio.js` — el mode revisió i l'analitzador de respostes: que les activitats de
-  l'analitzador siguin les de les pàgines, que el text copiat es torni a llegir igual (també si arriba
-  tallat o sense salts de línia), que es llegeixin fitxers .xlsx i .csv, i que les conclusions surtin com
-  toca en casos petits fets a mà.
-- **End-to-end al navegador:** obre `curs/index.html?debug=1`. En lloc de l'índex, es carrega
-  `debug-tester.js`, que obre cada capítol i repte en un iframe, hi simula una solució
-  correcta i una d'incorrecta, i comprova que «Comprova» digui ✓ i ✗. També carrega cada capítol i
-  mira que GeoGebra no hagi rebutjat cap ordre de les demostracions i que hi siguin, i estiguin
-  definits, tots els objectes que anomenen. Resultat del 12/11/2026: 50/50 (30 reptes, 10 exercicis
-  i les demostracions dels 10 capítols).
+- **Zones.** Chapters: Teoria / Exercici / Resum. Challenges: Objectiu / Exercici / Pista (closed). Collapsible, with a coloured band.
+- **Label on each applet**: what can be done with it (look, drag points, move sliders, edit the commands, build).
+- **«Comprova»**: reason when wrong; when right, link to the next page and, in challenges, «El perquè».
+- **Resume and share.** The construction of each exercise is saved while the student works and offered on return («Continua on eres»). «Copia l'enllaç» gives an address with the construction after `#c=`; nothing is sent to a server.
+- **«Reinicia»** asks for a second click when there is work.
+- **Hints** may have several steps, asked for one by one (theme 5 so far).
+- **Menu**: Índex · Capítols · Reptes; the last two go to the last page visited.
+- **Glossary** in every header: each word opens an editable, runnable example.
+- **Links to [Regle i compàs](https://compas.step-quiz.net)** in the seven challenges with the same topic (1A→E1, 3C→E9, 4B→E8, 5A→E2, 5C→E11, 6A→E5, 7A→E4), in a new tab.
+- **Layout.** Six font sizes (`--fs-*`: 11, 12, 14, 18, 24, 36 px). Text up to 680 px wide. From 900 px, the right 10 % of the window stays empty. On a 768 px high laptop the applet and «Comprova» fit in one screen.
 
-## Com es veu una pàgina
+## Browser data
 
-Cada capítol es llegeix en tres zones desplegables amb una franja de color (Teoria, Exercici i Resum), i cada repte també (Objectiu, Exercici i Pista, aquesta última tancada). Cada applet porta una etiqueta: «👁 Exemple per mirar» (vora grisa discontínua) o «✍️ Et toca a tu» (vora blava gruixuda). Els punts, les rectes i les circumferències hi porten el nom (A, B, f…), també els que crea l'alumne. Els applets on el text parla de valors (distàncies, àrees, equacions) mostren a l'esquerra la columna d'àlgebra (`data-algebra="true"`). Quan una construcció no és correcta, «Comprova» diu què hi falta. En un portàtil de 768 px d'alçada, l'applet i «Comprova» hi caben sencers. A la tauleta, el teclat de GeoGebra no s'obre sol en carregar la pàgina. Les mides de lletra són sis i prou (11, 12, 14, 18, 24 i 36 px; el text normal fa 14 px), definides com a variables `--fs-*` a `curs/curs.css` i `style.css`. En pantalles de 900 px d'amplada o més, el 10 % dret de la finestra queda buit.
+Only `localStorage` (the keys keep the old `geocat` prefix on purpose):
 
-## Glossari
+| Key | Contents |
+|---|---|
+| `geocat_progress` | exercises and challenges passed |
+| `geocat_ultim_capitol`, `geocat_ultim_repte` | last page visited |
+| `geocat_construccio_<goalId>` | construction in progress |
+| `ggcat_revisio_respostes`, `ggcat_revisio_avis` | review mode only; it never touches the progress |
 
-El botó **📐 Glossari** obre la llista d'ordres i de termes, en dues columnes: totes les descripcions
-comencen a la mateixa distància del marge. Cada paraula (en negre, amb subratllat discontinu) obre
-un exemple fet expressament per a aquella paraula (`curs/glossari-exemples.js`): les ordres en català en un
-quadre que l'alumne pot editar, **▶ Executa** (o Ctrl+Enter), **↺ Exemple original** i un applet amb la
-vista algebraica, on es veuen els valors. Una proposta «Prova-ho» diu què canviar. GeoGebra només entén
-els noms anglesos de les ordres quan s'executen des del codi, i per això `GLOSSARI_ORDRES` les tradueix.
+## Tests
 
-## Mode revisió (`?revisio=1`)
+```
+node tools/generate-pages.js --comprova
+for t in test-*.js; do node "$t" || break; done
+```
 
-Per a professorat que prova el web, per exemple en un congrés. S'hi entra amb
-<https://ggcat.step-quiz.net/?revisio=1>. El web funciona igual, però sota de cada activitat (cada applet dels
-capítols i cada repte, 83 en total) hi ha tres botons: **✓ M'agrada**, **✗ No funciona bé** i **? Vull comentar**.
-Amb ✗ i amb ? s'hi pot escriure. A la capçalera (al mòbil, a baix) hi ha **Copia totes les respostes**: copia un
-text que el professor enganxa en un formulari de Google. El mode dura fins que es tanca la pestanya o es prem «Surt de
-la revisió»; les respostes es conserven al navegador. Tot és a `curs/revisio.js`, que sense el paràmetre ni es demana.
+| Test | Checks |
+|---|---|
+| `generate-pages.js --comprova` | pages match their JSON and ask for the current version of CSS and JS |
+| `test-validators.js` | validators against a mock of the GeoGebra API: right solutions, typical mistakes, look-alike figures; prints every sentence a student can read |
+| `test-pagines.js` | internal links, zones, «Prova-ho», `_redirects`; every tool named in a text exists and is in the palette of that page |
+| `test-passos.js`, `test-construccio.js` | chapter 0; saved constructions and links |
+| `test-glossari.js` | an example per word, every command translatable |
+| `test-revisio.js` | review mode and analyser |
+| `test-debug-tester-logic.js` | the tester has data for every exercise |
 
-**Preparar el formulari.** Crea un formulari de Google amb una pregunta de tipus **Paràgraf** («Enganxa aquí el text
-copiat») i, si vols saber qui respon, una altra de **Resposta curta** que es digui «Nom». Després, copia l'enllaç del
-formulari i posa'l a `FORMULARI_URL`, al principi de `curs/revisio.js`: així, en copiar, surt el botó «Obre el formulari».
+None of them runs GeoGebra. With the real applet: `curs/index.html?debug=1` → «Tots», or `node tools/prova-e2e.js`, which GitHub runs weekly because a new GeoGebra version can break a challenge without any change here.
 
-**Analitzar les respostes.** Baixa el full de càlcul del formulari (Fitxer → Baixa → Microsoft Excel) i obre'l a
-[`tools/analitzador-respostes.html`](https://ggcat.step-quiz.net/tools/analitzador-respostes). També val un .csv o enganxar-hi
-les cel·les. Diu què cal arreglar primer (✗ de dos professors o més), què cal confirmar, què agrada, quins temes es
-repeteixen i de què encara no es pot concloure res. **Copia l'informe** en fa un resum en text, amb codis en lloc de noms.
-Tot es fa a l'ordinador de qui l'obre: el fitxer no s'envia enlloc. **No pugis mai el full de respostes al repositori**:
-és públic, i el full pot portar noms.
+## Review mode (`?revisio=1`)
 
-## Editor de text (`curs/edit.html`)
+For teachers who try the site (first use: a GeoGebra congress). Same site, plus three buttons under each of the 85 activities (every applet of the chapters and every challenge): ✓ M'agrada, ✗ No funciona bé, ? Vull comentar; ✗ and ? take a comment. «Copia totes les respostes» copies a text that the teacher pastes into a Google Form. It lasts until the tab is closed or «Surt de la revisió»; the answers stay in the browser. Everything is in `curs/revisio.js`, which is not even requested without the parameter.
 
-Eina interna per revisar la redacció dels capítols: carrega un capítol, en separa els blocs
-editables (títols, paràgrafs…) i permet corregir-los un per un i marcar-los com a revisats.
-Els canvis es desen al `localStorage` del navegador (un registre per capítol) i
-**⬇ Descarrega** baixa l'HTML del capítol amb les correccions, per substituir el fitxer del
-repositori.
+The form belongs to whoever organises the review and is not linked from the site. It needs one **Paràgraf** question for the text and, optionally, a short one called «Nom». Download its sheet as .xlsx (or .csv, or copy the cells) and open it in [`tools/analitzador-respostes.html`](https://ggcat.step-quiz.net/tools/analitzador-respostes): what to fix first (✗ from two teachers or more), what to confirm, what they like, topics that repeat, and what cannot be concluded yet. Everything happens in that browser. **Never commit the sheet**: the repository is public and the sheet may hold names.
 
-## Estat del projecte
+## Shared files
 
-- 10 capítols: ✅ complets (amb exercici validat al final)
-- Reptes: una graella de 10 temes × 3 nivells (30 reptes, de `repte-1a` a `repte-10c`). ✅ tots 30 publicats (el
-  detall de cada repte és a `REPTES_SPECIFICATION.md`, i el que queda pendent, a `TODO.md`)
-- Els 10 reptes de la numeració antiga (`repte-1` … `repte-10`) ja no hi són: 4 continuen a la graella
-  (qui els tenia superats conserva el ✓) i 6 s'han retirat.
-
-## Fitxers comuns
-
-`LICENSE`, `LLICENCIA.md` i `curs/progress.js` són **fitxers comuns** dels cursos de la família: l'original és al repositori
-[step-quiz-commons](https://github.com/step-quiz/step-quiz-commons), on també hi ha què té de
-diferent aquest web (`comuns.json`). El workflow `.github/workflows/comuns.yml` els posa al dia
-cada dia (o a mà: Actions → «Fitxers comuns» → Run workflow). **No els editis aquí**: el canvi es
-perdria l'endemà. Canvia'ls a step-quiz-commons.
-
-
-`footer.js` (a l'arrel) és el **peu de pàgina amb l'autoria i la llicència** que porten totes les
-pàgines: «© 2026 David Arso Civil · INS Miquel Tarradell. Contingut: CC BY-NC-SA 4.0 · Codi: llicència
-MIT». És una còpia del `footer.js` comú de step-quiz-commons amb el mateix text, però Ggcat no el rep de
-`comuns.json` (no forma part de la família de cursos amb selector i certificat): si el text canvia allà,
-s'ha de copiar aquí a mà.
-## Progrés de l'alumne
-
-Es guarda localment al navegador (`localStorage`, clau `geocat_progress`). Cap dada s'envia a cap servidor.
-A més, el navegador recorda l'últim repte visitat (clau `geocat_ultim_repte`): l'enllaç «Reptes» de la
-capçalera i de la portada hi porta directament. El mode revisió desa les respostes del professor en una altra
-clau (`ggcat_revisio_respostes`) i no toca el progrés.
+`LICENSE`, `LLICENCIA.md` and `curs/progress.js` come from [step-quiz-commons](https://github.com/step-quiz/step-quiz-commons) (`.github/workflows/comuns.yml`, daily): do not edit them here. `footer.js` is a copy with this course's configuration, and is not synchronised: if the text changes there, copy it by hand.
 
 <!-- atribucio-centre:inici -->
 

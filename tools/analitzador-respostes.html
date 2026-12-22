@@ -132,6 +132,7 @@ const Nucli = (() => {
   // [identificador, títol, tipus]: els mateixos identificadors que posa curs/revisio.js
   //   mira: exemple per mirar · lliure: applet sense comprovació · ex: exercici · repte
   const ACTIVITATS = [
+    ["cap-0-ex","Exercici","ex"],
     ["cap-1-1","El pla de coordenades","mira"],
     ["cap-1-2","Crear punts: A=(x,y)","mira"],
     ["cap-1-3","Punts sense nom: (x,y)","lliure"],
@@ -156,7 +157,8 @@ const Nucli = (() => {
     ["cap-5-2","Recta perpendicular: Perpendicular(A,f)","mira"],
     ["cap-5-3","Bisectriu d'angle: Bisectriu(f,g)","mira"],
     ["cap-5-4","Bisectriu d'un angle donat per tres punts: Bisectriu(A,B,C)","mira"],
-    ["cap-5-5","Combinació de construccions","mira"],
+    ["cap-5-5","Punt on es tallen dues rectes: Intersecció(f,g)","mira"],
+    ["cap-5-6","Combinació de construccions","mira"],
     ["cap-5-ex","Exercici","ex"],
     ["cap-6-1","Recta paral·lela: Recta(A,f)","mira"],
     ["cap-6-2","Circumferència circumscrita: Circumferència(A,B,C)","mira"],
@@ -180,7 +182,7 @@ const Nucli = (() => {
     ["cap-9-5","Tangent i angle entre dues corbes: Tangent(P,f)","mira"],
     ["cap-9-ex","Exercici","ex"],
     ["cap-10-1","Crear un lliscador: PuntLliscant(min,max,pas)","lliure"],
-    ["cap-10-2","Lliscadors en funcions","lliure"],
+    ["cap-10-2","Lliscadors en funcions","mira"],
     ["cap-10-3","Lloc geomètric: LlocGeomètric(B,A)","mira"],
     ["cap-10-4","Lloc geomètric amb un lliscador: LlocGeomètric(P,a)","mira"],
     ["cap-10-5","Animació automàtica","lliure"],
@@ -216,7 +218,7 @@ const Nucli = (() => {
     ["repte-10b","Lloc del punt mig","repte"],
     ["repte-10c","L'el·lipse com a lloc geomètric","repte"]
   ];
-  const CAPITOLS = ['Benvingut a GeoGebra', 'Rectes i segments', 'Circumferències', 'Mesures', 'Construccions clàssiques I',
+  const CAPITOLS = ['Primers passos', 'Benvingut a GeoGebra', 'Rectes i segments', 'Circumferències', 'Mesures', 'Construccions clàssiques I',
     'Construccions clàssiques II', 'Polígons', 'Transformacions', 'Funcions i gràfiques', 'Lliscadors i constr. dinàmiques'];
   const TEMES = ['El triangle', 'El quadrat', 'La circumferència', 'Polígons regulars', 'Mediatriu i circumcentre',
     'Bisectriu i incentre', 'Perpendiculars i paral·leles', 'Transformacions', 'Funcions i corbes', 'Lliscadors i lloc geomètric'];
@@ -463,14 +465,14 @@ const Nucli = (() => {
   const pc = (k, n) => n ? Math.round(100 * k / n) + ' %' : '–';
   const llista = (xs, max = 6) => { const y = xs.slice(0, max); if (xs.length > max) y.push(xs.length - max + ' més'); return y.length < 2 ? y.join('') : y.slice(0, -1).join(', ') + ' i ' + y.at(-1); };
 
-  function nomAct(a) { return a.repte ? 'Repte ' + a.repte.toUpperCase() : a.cap ? 'Capítol ' + a.cap + (a.tipus === 'ex' ? ', exercici' : ' · ' + a.titol) : a.id; }
-  function nomCurt(a) { return a.repte ? a.repte.toUpperCase() : a.cap ? 'cap. ' + a.cap + (a.tipus === 'ex' ? ' (exercici)' : ' («' + a.titol.split(':')[0] + '»)') : a.id; }
+  function nomAct(a) { return a.repte ? 'Repte ' + a.repte.toUpperCase() : a.cap !== null ? 'Capítol ' + a.cap + (a.tipus === 'ex' ? ', exercici' : ' · ' + a.titol) : a.id; }
+  function nomCurt(a) { return a.repte ? a.repte.toUpperCase() : a.cap !== null ? 'cap. ' + a.cap + (a.tipus === 'ex' ? ' (exercici)' : ' («' + a.titol.split(':')[0] + '»)') : a.id; }
 
   function analitza(dades) {
     const { revisors } = dades, acts = new Map();
     const nova = (id, titol, tipus) => {
       const c = /^cap-(\d+)-/.exec(id), r = /^repte-((\d+)([abc]))$/.exec(id);
-      acts.set(id, { id, titol, tipus, cap: c ? +c[1] : 0, repte: r ? r[1] : '', tema: r ? +r[2] : 0, nivell: r ? r[3] : '', opinions: [], si: 0, no: 0, dubte: 0, n: 0 });
+      acts.set(id, { id, titol, tipus, cap: c ? +c[1] : null, repte: r ? r[1] : '', tema: r ? +r[2] : 0, nivell: r ? r[3] : '', opinions: [], si: 0, no: 0, dubte: 0, n: 0 });
     };
     ACTIVITATS.forEach(a => nova(...a));
     revisors.forEach(p => Object.entries(p.r).forEach(([id, x]) => {
@@ -497,7 +499,7 @@ const Nucli = (() => {
 
     const grup = (nom, xs) => ({ nom, n: suma(xs, 'n'), si: suma(xs, 'si'), no: suma(xs, 'no'), dubte: suma(xs, 'dubte'), acts: xs });
     const profesDe = xs => new Set(xs.flatMap(a => a.opinions.map(o => o.p))).size;
-    const caps = CAPITOLS.map((t, i) => { const xs = totes.filter(a => a.cap === i + 1); return { ...grup(i + 1 + '. ' + t, xs), profes: profesDe(xs) }; });
+    const caps = CAPITOLS.map((t, i) => { const xs = totes.filter(a => a.cap === i); return { ...grup(i + '. ' + t, xs), profes: profesDe(xs) }; });
     const temes = TEMES.map((t, i) => { const xs = totes.filter(a => a.tema === i + 1); return { ...grup(i + 1 + '. ' + t, xs), profes: profesDe(xs) }; });
     const nivells = [['a', 'A · Fàcil'], ['b', 'B · Mitjà'], ['c', 'C · Difícil']].map(([k, t]) => grup(t, totes.filter(a => a.nivell === k)));
     const tipus = [['mira', 'Exemples per mirar'], ['lliure', 'Applets per provar'], ['ex', 'Exercicis dels capítols'], ['repte', 'Reptes']].map(([k, t]) => grup(t, totes.filter(a => a.tipus === k)));
@@ -530,14 +532,14 @@ const Nucli = (() => {
       if (Math.abs(d) >= .1 && pValor(u) < P_CLAR) dit(d);
     };
     compara(nivells[0], nivells[2], d => diu('dubte', 'Els reptes de nivell ' + (d > 0 ? 'C' : 'A') + ' convencen menys que els de nivell ' + (d > 0 ? 'A' : 'C') + '.', 'Tenen un ✓ el ' + pc(nivells[2].si, nivells[2].n) + ' de les valoracions dels C i el ' + pc(nivells[0].si, nivells[0].n) + ' de les dels A.'));
-    const delsCaps = grup('', totes.filter(a => a.cap)), delsReptes = grup('', totes.filter(a => a.tema));
+    const delsCaps = grup('', totes.filter(a => a.cap !== null)), delsReptes = grup('', totes.filter(a => a.tema));
     compara(delsCaps, delsReptes, d => diu('dubte', d > 0 ? 'Els capítols agraden més que els reptes.' : 'Els reptes agraden més que els capítols.', pc(delsCaps.si, delsCaps.n) + ' de ✓ als capítols i ' + pc(delsReptes.si, delsReptes.n) + ' als reptes.'));
 
     recurrents.filter(t => t.profes >= 3).slice(0, 3).forEach(t => diu('dubte', pl(t.profes, 'professor parla', 'professors parlen') + ' del mateix: ' + t.nom.toLowerCase().replace('«comprova»', '«Comprova»') + '.', 'Ho he trobat per paraules clau. Llegeix els ' + t.comentaris.length + ' comentaris a «Temes que es repeteixen» abans de decidir.'));
 
     if (agrada.length) diu('si', 'El que més agrada: ' + llista(agrada.slice(0, 4).map(nomCurt)) + '.', 'Cap ✗, i un ✓ de gairebé tothom que ho ha valorat.');
 
-    const profesCaps = profesDe(totes.filter(a => a.cap));
+    const profesCaps = profesDe(totes.filter(a => a.cap !== null));
     if (profesCaps >= 4) {
       let fins = 0;
       while (fins < 10 && caps[fins].profes >= profesCaps / 2) fins++;
@@ -609,7 +611,7 @@ const Nucli = (() => {
     return files;
   }
 
-  return { ACTIVITATS, MIN_OPINIONS, MIN_ERRORS, P_CLAR, llegeixXLSX, llegeixTaula, descodifica, llegeixRevisio, extreu, analitza, informe, exemple, wilson, pValor, nomAct, nomCurt, pc, pl, net };
+  return { ACTIVITATS, CAPITOLS, MIN_OPINIONS, MIN_ERRORS, P_CLAR, llegeixXLSX, llegeixTaula, descodifica, llegeixRevisio, extreu, analitza, informe, exemple, wilson, pValor, nomAct, nomCurt, pc, pl, net };
 })();
 </script>
 

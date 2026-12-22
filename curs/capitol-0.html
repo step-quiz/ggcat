@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítol 0 — Primers passos | Ggcat</title>
+  <meta name="description" content="Capítol 0 de Ggcat: Primers passos. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Capítol 0 — Primers passos | Ggcat">
+  <meta property="og:description" content="Capítol 0 de Ggcat: Primers passos. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
+  <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
+  <link rel="stylesheet" href="curs.css?v=88daaa9e">
+  <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+</head>
+<body>
+
+<header class="curs-header">
+  <button id="sidebar-toggle" aria-label="Mostra/amaga els capítols" aria-expanded="false">☰</button>
+  <a class="curs-header-logo" href="../index.html" title="Inici de Ggcat">
+    <span class="logo-icon"></span>
+    Ggcat
+  </a>
+  <nav class="curs-nav" aria-label="Principal">
+    <a href="index.html">Índex</a>
+    <a href="capitol-0.html" class="active">Capítols</a>
+    <a href="repte-1a.html">Reptes</a>
+  </nav>
+  <span class="curs-header-title">Capítol 0 — Primers passos</span>
+  <div class="curs-header-actions"></div>
+</header>
+
+<div class="curs-layout">
+  <div id="sidebar-overlay" aria-hidden="true"></div>
+  <nav id="sidebar" class="curs-sidebar" aria-label="Capítols del curs">
+    <div id="sidebar-nav"></div>
+  </nav>
+
+  <main class="curs-content">
+    <div class="chapter-content-inner">
+
+
+      <!-- ─────────────────────────────────────────
+           CAPÇALERA DEL CAPÍTOL
+           ───────────────────────────────────────── -->
+      <header class="chapter-header">
+        <span class="chapter-badge">Capítol 0</span>
+        <h1>Primers passos</h1>
+        <p class="chapter-lead">En cinc minuts aprendràs a fer anar GeoGebra: posar un punt, moure'l, desfer un error i tancar una figura. No cal que sàpigues res abans.</p>
+      </header>
+
+
+      <!-- ─────────────────────────────────────────
+           SECCIÓ 1 — Les tres parts d'un exercici
+           ───────────────────────────────────────── -->
+      <section class="chapter-section" data-zona="teoria">
+        <h2>Les tres parts d'un exercici</h2>
+
+        <p><strong>Les eines</strong> són a dalt. Cada dibuix és una eina: en cliques una i després cliques al pla.</p>
+
+        <p><strong>El pla</strong> és al mig. Aquí surt tot el que construeixes.</p>
+
+        <p><strong>«Entrada…»</strong> és a baix. En lloc de fer servir una eina, també pots escriure una ordre.</p>
+
+        <p class="eina"><img src="eines/mou.svg" alt="" width="30" height="30"><span>L'eina <strong>Mou</strong> serveix per arrossegar objectes i per deixar l'eina que tenies agafada. Quan acabis amb una eina, torna a «Mou».</span></p>
+      </section>
+
+
+      <!-- ─────────────────────────────────────────
+           EXERCICI — Els passos es marquen sols (passos.js)
+           ───────────────────────────────────────── -->
+      <section class="chapter-section" data-zona="exercici">
+        <div class="exercise-enunciat">
+          Fes aquests <strong>sis passos</strong>, per ordre. Cada un es marca sol quan l'has fet.
+        </div>
+
+        <ol class="passos">
+          <li data-pas="punt"><span class="eina"><img src="eines/punt.svg" alt="" width="30" height="30"><span><strong>Posa un punt.</strong> Clica l'eina «Punt» i després clica al pla. <span class="pas-fet" role="status"></span></span></span></li>
+          <li data-pas="mou"><span class="eina"><img src="eines/mou.svg" alt="" width="30" height="30"><span><strong>Mou-lo.</strong> Clica l'eina «Mou» i arrossega el punt. <span class="pas-fet" role="status"></span></span></span></li>
+          <li data-pas="segment"><span class="eina"><img src="eines/segment.svg" alt="" width="30" height="30"><span><strong>Uneix dos punts.</strong> Clica l'eina «Segment», clica el teu punt i després un altre lloc del pla. <span class="pas-fet" role="status"></span></span></span></li>
+          <li data-pas="desfes"><span class="eina"><img src="eines/desfes.svg" alt="" width="30" height="30"><span><strong>Desfés.</strong> Clica la fletxa que hi ha a dalt a la dreta: desapareix l'últim que has fet. <span class="pas-fet" role="status"></span></span></span></li>
+          <li data-pas="triangle"><span class="eina"><img src="eines/poligon.svg" alt="" width="30" height="30"><span><strong>Tanca un triangle.</strong> Clica l'eina «Polígon», clica tres llocs del pla i torna a clicar el primer: així es tanca. <span class="pas-fet" role="status"></span></span></span></li>
+          <li data-pas="ordre"><span class="eina"><img src="eines/entrada.svg" alt="" width="30" height="30"><span><strong>Escriu una ordre.</strong> Clica «Entrada…», escriu <code>P=(2,3)</code> i prem la tecla Retorn. <span class="pas-fet" role="status"></span></span></span></li>
+        </ol>
+
+        <div class="geogebra"
+             data-tools="0 | 1 | 15 | 16"
+             data-goal-id="cap-0-ex"
+             data-height="420">
+        </div>
+      </section>
+
+
+      <section class="chapter-section" data-zona="resum">
+        <p>Dues coses que et passaran, i què has de fer:</p>
+
+        <p><strong>T'has equivocat.</strong> Clica la fletxa de «Desfés» tantes vegades com calgui.</p>
+
+        <p><strong>Surt una finestra que diu «Crea Punts Lliscants».</strong> Vol dir que a l'ordre hi ha una lletra que GeoGebra no coneix. Clica «Cancel·la» i repassa l'ordre.</p>
+      </section>
+
+
+      <!-- ─────────────────────────────────────────
+           NAVEGACIÓ
+           ───────────────────────────────────────── -->
+      <nav class="chapter-nav" aria-label="Navegació entre capítols">
+        <a href="index.html" class="btn-nav btn-nav--prev">Índex</a>
+        <a href="capitol-1.html" class="btn-nav btn-nav--next">Capítol següent</a>
+      </nav>
+
+
+    </div>
+
+    <script src="passos.js?v=88daaa9e"></script>
+  </main>
+</div>
+
+<script src="glossari-data.js?v=88daaa9e"></script>
+<script src="glossari-exemples.js?v=88daaa9e"></script>
+<script src="geovalidator.js?v=88daaa9e"></script>
+<script src="validators.js?v=88daaa9e"></script>
+<script src="progress.js?v=88daaa9e"></script>
+<script src="reptes-data.js?v=88daaa9e"></script>
+<script src="ordres.js?v=88daaa9e"></script>
+<script src="construccio.js?v=88daaa9e"></script>
+<script src="capitols.js?v=88daaa9e"></script>
+<script src="../footer.js?v=88daaa9e"></script>
+<script>
+  renderSidebar(0);
+  renderSimuladors();
+  initSidebarToggle();
+</script>
+
+</body>
+</html>

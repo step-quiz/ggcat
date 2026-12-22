@@ -8,8 +8,8 @@
 //   · la traducció català → anglès (tradueixOrdreGlossari) no deixa cap ordre
 //     sense traduir: evalCommand només entén els noms anglesos.
 //
-// Que GeoGebra accepti cada línia només es pot veure al navegador: a la consola
-// d'una pàgina del curs, GLOSSARI_PROVA_TOTS(console.log) (vegeu TODO.md, bloc K).
+// Que GeoGebra accepti cada línia només es pot veure al navegador: ho comprova
+// tools/prova-e2e.js, o GLOSSARI_PROVA_TOTS(console.log) a la consola d'una pàgina del curs.
 // ════════════════════════════════════════════════════════════
 
 const vm = require('vm');

@@ -2,36 +2,28 @@
   "type": "repte",
   "id": "5b",
   "titol": "El circumcentre",
-  "difficulty": "mitja",
-  "prev": {
-    "url": "repte-5a.html",
-    "label": "Repte anterior"
-  },
-  "next": {
-    "url": "repte-5c.html",
-    "label": "Repte següent"
-  },
-  "hint": "<p>Construeix les mediatrius: <code>Mediatriu(A,B)</code>, <code>Mediatriu(B,C)</code> i <code>Mediatriu(A,C)</code>. Les tres rectes es tallen en un únic punt. Marca'l amb <code>Intersecció(m1, m2)</code>. Aquest punt és equidistant dels tres vèrtexs.</p>",
   "sections": [
     {
-      "parts": [
-        {
-          "h2": "Objectiu",
-          "body": "<p>El triangle ABC amb <strong>A = (0, 0)</strong>, <strong>B = (6, 0)</strong> i <strong>C = (2, 5)</strong> ja està construït. Construeix les <strong>mediatrius dels tres costats</strong> del triangle. Marca el <strong>punt on es tallen</strong> les tres mediatrius (el circumcentre).</p>"
-        },
-        {
-          "h2": "Widget",
-          "simulador": {
-            "commands": "A=(0,0)\nB=(6,0)\nC=(2,5)\nt=Polygon(A,B,C)",
-            "fixed": "A,B,C,t",
-            "tools": "0 | 1 19 5 | 15 | 8 | 10 34",
-            "view": "-1 7 -1 6",
-            "goalId": "repte-5b",
-            "height": 440
-          },
-          "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>"
-        }
-      ]
+      "zona": "objectiu",
+      "body": "<p>El triangle ABC amb <strong>A = (0, 0)</strong>, <strong>B = (6, 0)</strong> i <strong>C = (2, 5)</strong> ja està construït. Construeix les <strong>mediatrius dels tres costats</strong> del triangle. Marca el <strong>punt on es tallen</strong> les tres mediatrius (el circumcentre).</p>"
+    },
+    {
+      "zona": "exercici",
+      "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>",
+      "simulador": {
+        "commands": "A=(0,0)\nB=(6,0)\nC=(2,5)\nt=Polygon(A,B,C)",
+        "fixed": "A,B,C,t",
+        "tools": "0 | 1 19 5 | 15 | 8 | 10 34",
+        "view": "-1 7 -1 6",
+        "goalId": "repte-5b",
+        "height": 440
+      }
     }
-  ]
+  ],
+  "hint": [
+    "<p>El punt que busques és a la mateixa distància de A, de B i de C. Quina recta formen els punts que són a la mateixa distància de A que de B?</p>",
+    "<p>Fes la mediatriu de cada costat amb l'eina «Mediatriu». Després, amb l'eina «Intersecció», clica dues de les tres rectes.</p>",
+    "<p>Amb la barra d'entrada: <code>m1=Mediatriu(A, B)</code>, <code>m2=Mediatriu(B, C)</code>, <code>m3=Mediatriu(A, C)</code> i <code>Intersecció(m1, m2)</code>.</p>"
+  ],
+  "perque": "<p>El circumcentre és a la mateixa distància dels tres vèrtexs. Per això n'hi hauria prou amb dues mediatrius: la tercera hi passa segur.</p>"
 }

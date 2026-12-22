@@ -6,7 +6,7 @@
 // a TEST_SOLUTIONS (curs/debug-tester.js) tenen sentit:
 //
 //   1. Que hi ha entrada per a cada goalId que té validator
-//      (10 capítols + els reptes de la graella).
+//      (els capítols + els reptes de la graella).
 //   2. Que totes les entrades tenen camps "correct" i "wrong"
 //      amb almenys una comanda no buida (excepte si està buit
 //      intencionadament, com en algun cas de wrong).
@@ -63,16 +63,14 @@ try {
   process.exit(1);
 }
 
-// ── 2. Llegim els goalIds esperats des de capitols.js ─────
+// ── 2. Llegim els goalIds esperats: capitols.js i reptes-data.js ─────
 
-const capitolsSrc = fs.readFileSync(path.join(__dirname, 'curs', 'capitols.js'), 'utf8');
-function extractDataArray(name) {
-  const m = capitolsSrc.match(new RegExp('var\\s+' + name + '\\s*=\\s*(\\[[\\s\\S]*?\\]);'));
-  if (!m) return [];
-  return eval(m[1]);
+function extractDataArray(fitxer, name) {
+  const codi = fs.readFileSync(path.join(__dirname, 'curs', fitxer), 'utf8');
+  return eval(codi.match(new RegExp('var\\s+' + name + '\\s*=\\s*(\\[[\\s\\S]*?\\]);'))[1]);
 }
-const CAPITOLS_DATA = extractDataArray('CAPITOLS_DATA');
-const REPTES_DATA   = extractDataArray('REPTES_DATA');
+const CAPITOLS_DATA = extractDataArray('capitols.js', 'CAPITOLS_DATA');
+const REPTES_DATA   = extractDataArray('reptes-data.js', 'REPTES_DATA');
 
 // ── 3. Verificacions ──────────────────────────────────────
 
@@ -134,7 +132,7 @@ const allValidGoals = new Set([
 ].filter(Boolean));
 Object.keys(TEST_SOLUTIONS).forEach(g => {
   check(`${g}: existeix al curs`, allValidGoals.has(g),
-        `no correspon a cap capítol o repte de capitols.js`);
+        `no correspon a cap capítol ni a cap repte`);
 });
 
 // 3e. Demostracions dels capítols: el nom de l'objecte que crea cada ordre

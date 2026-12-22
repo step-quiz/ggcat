@@ -2,35 +2,23 @@
   "type": "repte",
   "id": "10a",
   "titol": "Polígon dinàmic",
-  "difficulty": "facil",
-  "prev": {
-    "url": "repte-9c.html",
-    "label": "Repte anterior"
-  },
-  "next": {
-    "url": "repte-10b.html",
-    "label": "Repte següent"
-  },
-  "hint": "<p>Amb l'eina «Punt lliscant», fes clic a la vista i posa-hi nom n, mínim 3, màxim 12 i increment 1 (<code>n = PuntLliscant(3, 12, 1)</code>). Crea dos punts A i B. Amb «Polígon regular», fes clic a A i a B i, on demana el nombre de vèrtexs, escriu <code>n</code> (<code>Polígon(A, B, n)</code>).</p>",
   "sections": [
     {
-      "parts": [
-        {
-          "h2": "Objectiu",
-          "body": "<p>Crea un lliscador <strong>n</strong> que vagi de 3 a 12, d'un en un. Dibuixa un <strong>polígon regular de n costats</strong>. Quan moguis el lliscador, el polígon ha de canviar: de triangle a dodecàgon.</p>"
-        },
-        {
-          "h2": "Widget",
-          "simulador": {
-            "commands": "",
-            "fixed": "",
-            "tools": "0 | 1 | 25 | 51",
-            "goalId": "repte-10a",
-            "height": 440
-          },
-          "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>"
-        }
-      ]
+      "zona": "objectiu",
+      "body": "<p>Crea un lliscador <strong>n</strong> que vagi de 3 a 12, d'un en un. Dibuixa un <strong>polígon regular de n costats</strong>. Quan moguis el lliscador, el polígon ha de canviar: de triangle a dodecàgon.</p>"
+    },
+    {
+      "zona": "exercici",
+      "body": "<p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>",
+      "simulador": {
+        "commands": "",
+        "fixed": "",
+        "tools": "0 | 1 | 25 | 51",
+        "goalId": "repte-10a",
+        "height": 440
+      }
     }
-  ]
+  ],
+  "hint": "<p>Amb l'eina «Punt lliscant», fes clic a la vista i posa-hi nom n, mínim 3, màxim 12 i increment 1 (<code>n = PuntLliscant(3, 12, 1)</code>). Crea dos punts A i B. Amb «Polígon regular», fes clic a A i a B i, on demana el nombre de vèrtexs, escriu <code>n</code> (<code>Polígon(A, B, n)</code>).</p>",
+  "perque": "<p>Amb <code>Polígon(A, B, n)</code> no guardes un dibuix, sinó una relació: cada vegada que canvia n, GeoGebra torna a construir el polígon. Com més costats té, més s'assembla a una circumferència.</p>"
 }

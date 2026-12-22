@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Repte 5A — Mediatriu d'un segment | Ggcat</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="curs.css">
+  <meta name="description" content="Repte 5A de Ggcat: Mediatriu d'un segment. Es construeix amb GeoGebra al navegador i es comprova a l'instant.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Repte 5A — Mediatriu d'un segment | Ggcat">
+  <meta property="og:description" content="Repte 5A de Ggcat: Mediatriu d'un segment. Es construeix amb GeoGebra al navegador i es comprova a l'instant.">
+  <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
+  <link rel="stylesheet" href="curs.css?v=88daaa9e">
   <script src="https://www.geogebra.org/apps/deployggb.js"></script>
 </head>
 <body>
@@ -16,8 +22,9 @@
     <span class="logo-icon"></span>
     Ggcat
   </a>
-  <nav class="curs-nav">
-    <a href="capitol-1.html">Capítols</a>
+  <nav class="curs-nav" aria-label="Principal">
+    <a href="index.html">Índex</a>
+    <a href="capitol-0.html">Capítols</a>
     <a href="repte-1a.html" class="active">Reptes</a>
   </nav>
   <span class="curs-header-title">Repte 5A — Mediatriu d'un segment</span>
@@ -37,11 +44,11 @@
       <h1>Mediatriu d'un segment</h1>
     </header>
 
-    <section class="chapter-section">
-      <h2>Objectiu</h2>
-<p>El segment AB amb <strong>A = (−2, 0)</strong> i <strong>B = (4, 0)</strong> ja està construït. Construeix la <strong>mediatriu</strong> del segment i marca'n el <strong>punt mig</strong>.</p><p class="altre-web">El mateix tema sense eines fetes, només amb regle i compàs: <a href="https://compas.step-quiz.net/#E2">repte «Mediatriu i punt mig» de Regle i compàs</a>.</p>
+    <section class="chapter-section" data-zona="objectiu">
+<p>El segment AB amb <strong>A = (−2, 0)</strong> i <strong>B = (4, 0)</strong> ja està construït. Construeix la <strong>mediatriu</strong> del segment i marca'n el <strong>punt mig</strong>.</p><p class="altre-web">El mateix tema sense eines fetes, només amb regle i compàs: <a target="_blank" rel="noopener" href="https://compas.step-quiz.net/#E2">repte «Mediatriu i punt mig» de Regle i compàs</a>.</p>
+    </section>
 
-      <h2>Widget</h2>
+    <section class="chapter-section" data-zona="exercici">
 <p>Construeix la solució i prem <strong>✓ Comprova</strong> quan acabis.</p>
 
       <div class="geogebra"
@@ -55,10 +62,13 @@ s=Segment(A,B)"
       </div>
     </section>
 
-    <details class="pista">
-      <summary>💡 Pista</summary>
-      <p>Amb l'eina «Mediatriu», fes clic al segment (o als dos extrems): <code>Mediatriu(A, B)</code>. Amb l'eina «Punt mitjà o centre», torna a fer clic al segment: <code>PuntMitjà(A, B)</code>. El punt mig és (1, 0), i la mediatriu hi passa.</p>
-    </details>
+    <template class="perque"><p>La mediatriu reuneix tots els punts que són a la mateixa distància de A que de B. El punt mig n'és un, i per això la mediatriu hi passa.</p></template>
+
+    <section class="chapter-section" data-zona="pista">
+      <div class="pista-pas"><p>Quins punts són a la mateixa distància de A que de B? N'hi ha un que es veu de seguida. Tots junts formen una recta.</p></div>
+      <div class="pista-pas"><p>Amb l'eina «Mediatriu», clica A i B. Amb l'eina «Punt mitjà o centre», torna a clicar A i B.</p></div>
+      <div class="pista-pas"><p>Amb la barra d'entrada: <code>Mediatriu(A, B)</code> i <code>PuntMitjà(A, B)</code>. El punt mig és (1, 0), i la mediatriu hi passa.</p></div>
+    </section>
 
     <nav class="chapter-nav">
       <a href="repte-4c.html" class="btn-nav btn-nav--prev">Repte anterior</a>
@@ -68,15 +78,17 @@ s=Segment(A,B)"
   </main>
 </div>
 
-<script src="glossari-data.js"></script>
-<script src="glossari-exemples.js"></script>
-<script src="geovalidator.js"></script>
-<script src="validators.js"></script>
-<script src="progress.js"></script>
-<script src="capitols.js"></script>
-<script src="../footer.js"></script>
+<script src="glossari-data.js?v=88daaa9e"></script>
+<script src="glossari-exemples.js?v=88daaa9e"></script>
+<script src="geovalidator.js?v=88daaa9e"></script>
+<script src="validators.js?v=88daaa9e"></script>
+<script src="progress.js?v=88daaa9e"></script>
+<script src="reptes-data.js?v=88daaa9e"></script>
+<script src="ordres.js?v=88daaa9e"></script>
+<script src="construccio.js?v=88daaa9e"></script>
+<script src="capitols.js?v=88daaa9e"></script>
+<script src="../footer.js?v=88daaa9e"></script>
 <script>
-  injectCursLogo();
   renderReptesSidebar('5a');
   renderSimuladors();
   initSidebarToggle();

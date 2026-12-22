@@ -2,10 +2,12 @@
 // curs/glossari-exemples.js — Un exemple resolt per a cada paraula del glossari
 //
 // Cada <code> de les graelles del glossari (glossari-data.js) és un enllaç:
-// obre aquest exemple dins la mateixa finestra, amb un applet de GeoGebra on
-// l'alumne pot editar les ordres i tornar-les a executar (capitols.js,
-// obreExempleGlossari). Els exemples són fets expressament per a cada paraula:
-// cap no repeteix figures ni coordenades dels capítols o dels reptes.
+// obre aquest exemple dins la mateixa finestra, amb un quadre on l'alumne pot
+// editar les ordres i tornar-les a executar (ordres.js) i un applet de GeoGebra
+// (capitols.js, _preparaExemplesGlossari). Els exemples són fets expressament
+// per a cada paraula: cap no repeteix figures ni coordenades dels capítols o
+// dels reptes. La taula GLOSSARI_ORDRES també la fan servir els exemples
+// «Prova-ho» dels capítols.
 //
 // Clau: el text exacte del <code> del glossari. Camps:
 //   codi  → ordres en català, una per línia (les que veu i edita l'alumne)
@@ -19,7 +21,7 @@
 // ════════════════════════════════════════════════════════
 
 // Català → anglès. Noms comprovats a l'applet en català (REPTES_SPECIFICATION.md,
-// secció 6). L'ordre importa: els noms llargs abans dels que en són un prefix.
+// secció 5). L'ordre importa: els noms llargs abans dels que en són un prefix.
 var GLOSSARI_ORDRES = [
   ['CircumferènciaInscrita', 'Incircle'],
   ['Circumferència',         'Circle'],

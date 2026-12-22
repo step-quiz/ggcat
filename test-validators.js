@@ -52,8 +52,8 @@ const TIPUS_REALS = ['point', 'segment', 'line', 'ray', 'circle', 'ellipse',
   'angle', 'numeric', 'function', 'vector', 'locus'];
 
 function createMockAPI(objects) {
-  // objects: array de { name, type, x?, y?, value?, length?, midpoint?, center?,
-  //                     radius?, verts?, moveable?, fn?, valueFn?, centerFn?,
+  // objects: array de { name, type, x?, y?, value?, length?, perimeter?, midpoint?,
+  //                     center?, radius?, verts?, moveable?, fn?, valueFn?, centerFn?,
   //                     radiusFn?, vertsFn? }
   // valueFn(valorDe), centerFn(valorDe), radiusFn(valorDe), vertsFn(valorDe):
   // el valor, el centre, el radi o els vèrtexs ([[x, y], …]) d'un objecte que
@@ -158,6 +158,13 @@ function createMockAPI(objects) {
       if (m) {
         var o = byName[m[1]];
         return o && o.length != null ? o.length : NaN;
+      }
+
+      // Perimeter(polígon)
+      m = expr.match(/^Perimeter\((\w+)\)$/);
+      if (m) {
+        var o = byName[m[1]];
+        return o && o.perimeter != null ? o.perimeter : NaN;
       }
 
       // x(Midpoint(name))
@@ -1035,12 +1042,12 @@ const EXTRA_CORRECT = {
 
   // Capítol 4: l'angle mesurat a l'inrevés
   'cap-4-ex': [
-    { name: 'alfa', type: 'angle', value: (360 - 56.31) * Math.PI / 180 },
+    { name: 'alfa', type: 'angle', value: (360 - 45) * Math.PI / 180 },
   ],
 
   // Capítol 7: hexàgon fet amb sis punts (tipus 'hexagon')
   'cap-7-ex': [
-    { name: 'h', type: 'hexagon', value: 2.6 },
+    { name: 'h', type: 'hexagon', value: 2.598, perimeter: 6 },
     { name: 'a', type: 'segment', length: 1 }, { name: 'b', type: 'segment', length: 1 },
     { name: 'c', type: 'segment', length: 1 }, { name: 'd', type: 'segment', length: 1 },
     { name: 'e', type: 'segment', length: 1 }, { name: 'f', type: 'segment', length: 1 },
@@ -1190,7 +1197,7 @@ const INITIAL = {
   'cap-4-ex': [
     { name: 'A', type: 'point', x: 0, y: 0 },
     { name: 'B', type: 'point', x: 4, y: 0 },
-    { name: 'C', type: 'point', x: 2, y: 3 },
+    { name: 'C', type: 'point', x: 1, y: 3 },
     { name: 'p', type: 'triangle', value: 6 },
   ],
   'cap-5-ex': [
@@ -1218,11 +1225,11 @@ const CAP_CORRECT = {
     { name: 'O', type: 'point', x: 0, y: 0 },
     { name: 'c', type: 'circle', center: [0, 0], radius: 3 },
   ],
-  'cap-4-ex': [ { name: 'alfa', type: 'angle', value: 56.31 * Math.PI / 180 } ],
+  'cap-4-ex': [ { name: 'alfa', type: 'angle', value: 45 * Math.PI / 180 } ],
   'cap-5-ex': [ { name: 'm', type: 'line', p: [0, 0], d: [0, 1] } ],
   'cap-6-ex': [ { name: 'g', type: 'line', p: [0, 3], d: [3, 1] } ],
   'cap-7-ex': [
-    { name: 'h', type: 'polygon', value: 2.6 },      // Polygon(A,B,6): regular
+    { name: 'h', type: 'polygon', value: 2.598, perimeter: 6 },      // Polygon(A,B,6): regular
     { name: 'a', type: 'segment', length: 1 }, { name: 'b', type: 'segment', length: 1 },
     { name: 'c', type: 'segment', length: 1 }, { name: 'd', type: 'segment', length: 1 },
     { name: 'e', type: 'segment', length: 1 }, { name: 'f', type: 'segment', length: 1 },
@@ -1252,11 +1259,11 @@ const CAP_WRONG = {
     { name: 'O', type: 'point', x: 0, y: 0 },
     { name: 'c', type: 'circle', center: [0, 0], radius: 2 },
   ],
-  'cap-4-ex': [ { name: 'alfa', type: 'angle', value: 67.38 * Math.PI / 180 } ],
+  'cap-4-ex': [ { name: 'alfa', type: 'angle', value: 71.57 * Math.PI / 180 } ],   // el de A
   'cap-5-ex': [ { name: 'm', type: 'line', p: [-3, 0], d: [1, 0] } ],   // la recta AB
   'cap-6-ex': [ { name: 'g', type: 'line', p: [0, 3], d: [-1, 3] } ],   // perpendicular per P
   'cap-7-ex': [                                     // triangle regular
-    { name: 't', type: 'polygon', value: 3.9 },
+    { name: 't', type: 'polygon', value: 3.897, perimeter: 9 },
     { name: 'a', type: 'segment', length: 3 }, { name: 'b', type: 'segment', length: 3 },
     { name: 'c', type: 'segment', length: 3 },
   ],
@@ -1386,6 +1393,34 @@ Object.keys(CORRECT_SOLUTIONS).forEach(function(id) {
     test(id + ' té una solució correcta i una d\'incorrecta',
          !!(CORRECT_SOLUTIONS[id] && WRONG_SOLUTIONS[id]), true);
   });
+  console.log('');
+})();
+
+// Figures que s'assemblen a la correcta i que abans passaven
+(function() {
+  console.log(COL.cyan + COL.bold + '  ▸ Figures semblants que no són correctes' + COL.reset);
+  function segments(n, len) {
+    return Array.from({ length: n }, function(_, i) { return { name: 's' + len + '_' + i, type: 'segment', length: len }; });
+  }
+  function punts(llista) {
+    return llista.map(function(p, i) { return { name: 'V' + i, type: 'point', x: p[0], y: p[1] }; });
+  }
+  var quadrat = punts([[0, 0], [3, 0], [3, 3], [0, 3]]).concat(segments(4, 3));
+
+  motiu('2A: un rombe de costat 3', runValidator('repte-2a',
+    punts([[0, 0], [3, 0], [4.5, 2.598], [1.5, 2.598]]).concat(segments(4, 3),
+      [{ name: 'q', type: 'quadrilateral', value: 7.794 }])), 'rombe');
+  motiu('2A: els quatre costats solts, sense polígon', runValidator('repte-2a', quadrat), 'falta el quadrat');
+  correcte('2A: el quadrat, fet cap avall', runValidator('repte-2a',
+    punts([[0, 0], [3, 0], [3, -3], [0, -3]]).concat(segments(4, 3), [{ name: 'q', type: 'quadrilateral', value: 9 }])));
+
+  motiu('Capítol 7: un octàgon regular', runValidator('cap-7-ex',
+    segments(8, 1).concat([{ name: 'o', type: 'polygon', value: 4.828, perimeter: 8 }])), '6 costats iguals');
+  motiu('Capítol 7: dos triangles equilàters separats', runValidator('cap-7-ex',
+    segments(6, 2).concat([{ name: 't1', type: 'polygon', value: 1.732, perimeter: 6 },
+      { name: 't2', type: 'triangle', value: 1.732, perimeter: 6 }])), '6 costats iguals');
+  motiu('Capítol 7: un hexàgon de costats iguals i angles diferents', runValidator('cap-7-ex',
+    segments(6, 1).concat([{ name: 'h', type: 'hexagon', value: 2, perimeter: 6 }])), 'angles');
   console.log('');
 })();
 

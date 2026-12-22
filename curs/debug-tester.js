@@ -9,13 +9,15 @@
 //   3. SIMULA UNA SOLUCIÓ CORRECTA → clica "Comprova" → espera "✓ Correcte".
 //   4. Reinicia i SIMULA UNA SOLUCIÓ INCORRECTA → clica "Comprova" → espera "✗ Incorrecte".
 //   5. Un test passa només si les dues simulacions donen el resultat esperat.
+// El capítol 0 no té «Comprova»: es fan els sis passos i es mira si tots queden marcats.
 //
 // A més, per a cada capítol, comprova les DEMOSTRACIONS: que GeoGebra no hagi
 // rebutjat cap ordre de data-commands i que cada objecte que s'hi anomena
 // existeixi i estigui definit (secció 4b).
 //
 // És "end-to-end": no fa servir mocks, sinó la pipeline real
-// (validator + GeoGebra API + actualització de l'UI).
+// (validator + GeoGebra API + actualització de l'UI). tools/prova-e2e.js el fa anar sol, i
+// GitHub l'executa cada setmana.
 // ════════════════════════════════════════════════════════════════
 
 (function() {
@@ -35,13 +37,20 @@
   //
   // Les comandes són les MATEIXES que escriuria un alumne a la
   // barra d'entrada de GeoGebra (sintaxi anglesa, que funciona
-  // independentment de l'idioma de l'applet).
+  // independentment de l'idioma de l'applet). El que un alumne fa amb el ratolí i no té
+  // cap ordre (moure un punt, desfer) és una funció que rep l'API de l'applet.
   // ══════════════════════════════════════════════════════════
 
   var TEST_SOLUTIONS = {
 
     // ── Capítols ───────────────────────────────────────────
 
+    'cap-0-ex': {
+      label: 'Cap 0 — Els sis passos',
+      correct: ['A=(1,1)', function(api) { api.setCoords('A', 3, 1); }, 's=Segment(A,(5,3))',
+                function(api) { api.setUndoPoint(); api.undo(); }, 't=Polygon((0,0),(2,0),(0,2))', 'P=(2,3)'],
+      wrong:   ['A=(1,1)', 'P=(2,3)']          // dos passos de sis
+    },
     'cap-1-ex': {
       label: 'Cap 1 — Crear punt P=(3,2)',
       correct: ['P=(3,2)'],
@@ -59,11 +68,11 @@
       wrong:   ['O=(0,0)', 'c=Circle(O,2)']    // radi incorrecte
     },
     'cap-4-ex': {
-      // Inicial: A=(0,0), B=(4,0), C=(2,3), p=Polygon(A,B,C) [fixats]
-      // Triangle isòsceles: Angle a A = Angle a B = 56.31°.
-      label: 'Cap 4 — Angle ≈ 56.31°',
-      correct: ['alfa=Angle(B,A,C)'],          // angle a A = 56.31°
-      wrong:   ['alfa=Angle(A,C,B)']           // angle a C = 67.38° (incorrecte)
+      // Inicial: A=(0,0), B=(4,0), C=(1,3), p=Polygon(A,B,C) [fixats]
+      // Els angles fan 71,57° (A), 45° (B) i 63,43° (C).
+      label: 'Cap 4 — Angle B = 45°',
+      correct: ['alfa=Angle(A,B,C)'],
+      wrong:   ['alfa=Angle(B,A,C)']           // l'angle A
     },
     'cap-5-ex': {
       // Inicial: A=(-3,0), B=(3,0), s=Segment(A,B) [fixats]
@@ -80,7 +89,7 @@
     'cap-7-ex': {
       label: 'Cap 7 — Hexàgon regular (6 costats)',
       correct: ['A=(0,0)', 'B=(1,0)', 'h=Polygon(A,B,6)'],
-      wrong:   ['A=(0,0)', 'B=(3,0)', 't=Polygon(A,B,3)']    // triangle = 3 costats
+      wrong:   ['A=(0,0)', 'B=(1,0)', 'o=Polygon(A,B,8)']    // octàgon: també té 6 costats iguals
     },
     'cap-8-ex': {
       // Inicial: A=(1,1), B=(4,1), C=(2,4), t=Polygon(A,B,C), f=Line((0,-5),(0,5)) [fixats]
@@ -125,7 +134,7 @@
     'repte-2a': {
       label: 'Repte 2A — Quadrat a l\'origen, costat 3',
       correct: ['A=(0,0)', 'B=(3,0)', 'q=Polygon(A,B,4)'],
-      wrong:   ['A=(0,0)', 'B=(2,0)', 'q=Polygon(A,B,4)']    // costat 2 (incorrecte)
+      wrong:   ['A=(0,0)', 'B=(3,0)', 'C=(4.5,3*sqrt(3)/2)', 'D=(1.5,3*sqrt(3)/2)', 'q=Polygon(A,B,C,D)']   // rombe de costat 3
     },
     'repte-2b': {
       // Inicial: A=(0,0), C=(5,5) [fixats]
@@ -322,7 +331,7 @@
 
   function loadAndRunScenario(arxiu, goalId, commands) {
     var iframe = document.createElement('iframe');
-    iframe.src = arxiu;
+    iframe.src = arxiu + '?debug=1';        // les construccions de prova no es desen (capitols.js)
     iframe.style.cssText =
       'position:fixed; left:-10000px; top:0; ' +
       'width:900px; height:700px; border:0; visibility:hidden;';
@@ -366,7 +375,7 @@
           return prev.then(function() {
             if (!cmd) return;
             try {
-              var ok = api.evalCommand(cmd);
+              var ok = typeof cmd === 'function' ? cmd(api) : api.evalCommand(cmd);
               if (ok === false) failedCommands.push(cmd);
             } catch (e) {
               failedCommands.push(cmd + ' [' + (e && e.message) + ']');
@@ -379,18 +388,20 @@
       }).then(function() {
         return delay(400);
       }).then(function() {
-        // 5) Clica Comprova
+        // 5) Clica Comprova (el capítol 0 no en té: hi ha una llista de passos)
         var checkBtn = wrapper.querySelector('.ggb-btn-check');
-        if (!checkBtn) throw new Error('Botó "Comprova" no trobat');
-        checkBtn.click();
+        if (checkBtn) checkBtn.click();
+        else if (!iframe.contentDocument.querySelector('.passos')) throw new Error('Botó "Comprova" no trobat');
         return delay(500);
       }).then(function() {
-        // 6) Llegeix badge
+        // 6) Llegeix l'estat, o els passos marcats
         var badge = wrapper.querySelector('.ggb-badge');
+        var passos = iframe.contentDocument.querySelectorAll('.passos li');
+        var fets = iframe.contentDocument.querySelectorAll('.passos li.fet').length;
         var result = {
-          text: badge ? badge.textContent.trim() : '',
-          ok:   !!(badge && badge.classList.contains('ggb-ok')),
-          ko:   !!(badge && badge.classList.contains('ggb-ko')),
+          text: passos.length ? fets + ' de ' + passos.length + ' passos' : badge.textContent.trim(),
+          ok:   passos.length ? fets === passos.length : badge.classList.contains('ggb-ok'),
+          ko:   passos.length ? fets < passos.length : badge.classList.contains('ggb-ko'),
           failedCommands: failedCommands
         };
         cleanup();
@@ -484,7 +495,7 @@
 
   function comprovaDemos(arxiu) {
     var iframe = document.createElement('iframe');
-    iframe.src = arxiu;
+    iframe.src = arxiu + '?debug=1';        // les construccions de prova no es desen (capitols.js)
     iframe.style.cssText =
       'position:fixed; left:-10000px; top:0; ' +
       'width:900px; height:700px; border:0; visibility:hidden;';
@@ -604,16 +615,16 @@
     '}',
     '.dbg-result:last-child { border-bottom: none; }',
     '.dbg-row-status { font-size: 1rem; line-height: 1; padding-top: 1px; }',
-    '.dbg-row-status.s-pass { color: #16a34a; }',
-    '.dbg-row-status.s-fail { color: #dc2626; }',
-    '.dbg-row-status.s-running { color: #d97706; }',
+    '.dbg-row-status.s-pass { color: #166534; }',
+    '.dbg-row-status.s-fail { color: #b91c1c; }',
+    '.dbg-row-status.s-running { color: #92400e; }',
     '.dbg-row-label { font-weight: 700; }',
     '.dbg-row-detail {',
     '  grid-column: 2; font-size: 0.7rem; color: var(--muted);',
     '  line-height: 1.5; margin-top: 2px;',
     '}',
-    '.dbg-row-detail .ok  { color: #16a34a; font-weight: 700; }',
-    '.dbg-row-detail .ko  { color: #dc2626; font-weight: 700; }',
+    '.dbg-row-detail .ok  { color: #166534; font-weight: 700; }',
+    '.dbg-row-detail .ko  { color: #b91c1c; font-weight: 700; }',
     '.dbg-row-detail code {',
     '  font-size: 0.68rem; background: #f3f4f6;',
     '  padding: 1px 4px; border-radius: 3px;',
@@ -875,10 +886,12 @@
         '&nbsp;&nbsp;1) una <strong>solució correcta</strong> → s\'espera el badge "<strong>✓ Correcte</strong>"<br>' +
         '&nbsp;&nbsp;2) una <strong>solució incorrecta</strong> → s\'espera el badge "<strong>✗ Incorrecte</strong>"<br>' +
         'Un test passa només si les dues simulacions donen el resultat esperat. ' +
+        'El capítol 0 no té el botó: es mira si queden marcats els sis passos. ' +
         'Cada test carrega la pàgina dos cops en iframes ocults (un per cada simulació) ' +
         'i triga uns 10–20 segons.<br>' +
         'Les <strong>demostracions</strong> carreguen cada capítol un cop i miren que GeoGebra ' +
-        'no hagi rebutjat cap ordre i que cada objecte amb nom existeixi i estigui definit.' +
+        'no hagi rebutjat cap ordre i que cada objecte amb nom existeixi i estigui definit.<br>' +
+        'GitHub passa totes aquestes proves cada setmana (tools/prova-e2e.js).' +
       '</p>' +
 
       fileProtocolWarning +

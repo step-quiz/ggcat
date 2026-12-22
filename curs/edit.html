@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Editor · Ggcat</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="curs.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
+  <link rel="stylesheet" href="curs.css?v=88daaa9e">
 
   <style>
     /* ── Edit toolbar ─────────────────────────────────────── */
@@ -532,6 +533,7 @@
 ═══════════════════════════════════════════════════════════════ */
 
 const CAPITOLS = [
+  { num: 0,  titol: 'Primers passos' },
   { num: 1,  titol: 'Benvingut a GeoGebra' },
   { num: 2,  titol: 'Rectes i segments' },
   { num: 3,  titol: 'Circumferències' },
@@ -1012,14 +1014,6 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-function injectLogo() {
-  document.querySelectorAll('.logo-icon').forEach(el => {
-    if (!el.innerHTML.trim()) {
-      el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1.4em" height="1.4em" style="vertical-align:middle"><circle cx="50" cy="22" r="10" fill="#2563eb"/><line x1="50" y1="32" x2="30" y2="82" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="32" x2="70" y2="82" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/><line x1="26" y1="72" x2="74" y2="72" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/></svg>';
-    }
-  });
-}
-
 function initSidebarToggle() {
   const btn = document.getElementById('sidebar-toggle');
   const sb  = document.getElementById('sidebar');
@@ -1036,7 +1030,6 @@ function initSidebarToggle() {
 
 // ════════ Init ════════
 function init() {
-  injectLogo();
   initSidebarToggle();
 
   const sel = document.getElementById('chapter-select');

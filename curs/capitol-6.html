@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Capítol 6 — Construccions clàssiques II | Ggcat</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="curs.css">
+  <meta name="description" content="Capítol 6 de Ggcat: Construccions clàssiques II. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Capítol 6 — Construccions clàssiques II | Ggcat">
+  <meta property="og:description" content="Capítol 6 de Ggcat: Construccions clàssiques II. Aprèn GeoGebra en català, al navegador i sense instal·lar res.">
+  <meta property="og:image" content="https://ggcat.step-quiz.net/compartir.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../fonts/space-mono.css?v=88daaa9e">
+  <link rel="stylesheet" href="curs.css?v=88daaa9e">
   <script src="https://www.geogebra.org/apps/deployggb.js"></script>
 </head>
 <body>
@@ -16,8 +22,9 @@
     <span class="logo-icon"></span>
     Ggcat
   </a>
-  <nav class="curs-nav">
-    <a href="capitol-1.html" class="active">Capítols</a>
+  <nav class="curs-nav" aria-label="Principal">
+    <a href="index.html">Índex</a>
+    <a href="capitol-0.html" class="active">Capítols</a>
     <a href="repte-1a.html">Reptes</a>
   </nav>
   <span class="curs-header-title">Capítol 6 — Construccions clàssiques II</span>
@@ -47,7 +54,7 @@
       <!-- ─────────────────────────────────────────
            SECCIÓ 1 — Recta paral·lela
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Recta paral·lela: <code>Recta(A,f)</code></h2>
 
         <p>Dues rectes són <strong>paral·leles</strong> si mai es tallen (a la geometria euclidiana). L'ordre <code>Recta(A,f)</code>, amb un punt i una recta, crea la recta que passa per A i és paral·lela a f:</p>
@@ -55,6 +62,8 @@
         <pre class="code-example">f=Recta((0,0),(4,2))
 P=(1,3)
 Recta(P,f)</pre>
+
+        <p class="eina"><img src="eines/paral-lela.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Recta paral·lela</strong>: clica el punt P i després la recta f.</span></p>
 
         <div class="geogebra"
              data-commands="f=Line((0,0),(4,2))
@@ -71,7 +80,7 @@ g=Line(P,f)"
       <!-- ─────────────────────────────────────────
            SECCIÓ 2 — Circumferència circumscrita
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Circumferència circumscrita: <code>Circumferència(A,B,C)</code></h2>
 
         <p>La <strong>circumferència circumscrita</strong> a un polígon (generalment un triangle) és la que passa per tots els seus vèrtexs. El seu centre és la intersecció de les mediatrius:</p>
@@ -81,6 +90,8 @@ B=(-3,0)
 C=(3,0)
 p=Polígon(A,B,C)
 Circumferència(A,B,C)</pre>
+
+        <p class="eina"><img src="eines/circumferencia-tres-punts.svg" alt="" width="30" height="30"><span>Amb l'eina <strong>Circumferència que passa per tres punts</strong>: clica els tres vèrtexs.</span></p>
 
         <div class="geogebra"
              data-commands="A=(0,4)
@@ -99,10 +110,12 @@ cc=Circle(A,B,C)"
       <!-- ─────────────────────────────────────────
            SECCIÓ 3 — Circumferència inscrita
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Circumferència inscrita: <code>CircumferènciaInscrita(A,B,C)</code></h2>
 
         <p>La <strong>circumferència inscrita</strong> és la més gran que cap dins del triangle: és tangent als tres costats. El seu centre és la intersecció de les bisectrius dels angles:</p>
+
+        <p class="eina"><img src="eines/bisectriu.svg" alt="" width="30" height="30"><img src="eines/interseccio.svg" alt="" width="30" height="30"><span>Cap eina no la fa de cop. Amb les eines <strong>Bisectriu</strong> i <strong>Intersecció</strong> trobes el centre: és on es tallen dues bisectrius.</span></p>
 
         <div class="geogebra"
              data-commands="A=(0,5)
@@ -122,7 +135,7 @@ ci=Incircle(A,B,C)"
       <!-- ─────────────────────────────────────────
            SECCIÓ 4 — Comparació
            ───────────────────────────────────────── -->
-      <section class="chapter-section">
+      <section class="chapter-section" data-zona="teoria">
         <h2>Circumscrit vs. inscrit</h2>
 
         <p>Observa les dues circumferències alhora: la circumscrita sempre és més gran que la inscrita, sigui quin sigui el triangle.</p>
@@ -144,9 +157,7 @@ cc=Circle(A,B,C)"
       <!-- ─────────────────────────────────────────
            EXERCICI
            ───────────────────────────────────────── -->
-      <section class="chapter-section chapter-exercise">
-        <h2>Exercici</h2>
-
+      <section class="chapter-section" data-zona="exercici">
         <div class="exercise-enunciat">
           Tens la recta <strong>f</strong> i el punt <strong>P=(0,3)</strong> ja construïts. Crea una recta <strong>paral·lela a f</strong> que passi per P. Prem <strong>✓ Comprova</strong> quan acabis.
         </div>
@@ -155,15 +166,16 @@ cc=Circle(A,B,C)"
              data-commands="f=Line((0,0),(3,1))
 P=(0,3)"
              data-fixed="f,P"
+             data-tools="0 | 1 | 5 | 3 | 9 | 11"
              data-goal-id="cap-6-ex"
              data-height="420">
         </div>
       </section>
 
 
-      <section class="chapter-section">
-        <h2>Resum</h2>
+      <section class="chapter-section" data-zona="resum">
         <p>Tres construccions importants: <code>Recta(A,f)</code> crea la recta per A paral·lela a f; <code>Circumferència(A,B,C)</code> dona la circumferència que passa pels tres vèrtexs del triangle; <code>CircumferènciaInscrita(A,B,C)</code> dona la circumferència tangent als costats del triangle. La circumferència inscrita toca els costats; la circumscrita passa pels vèrtexs.</p>
+        <p class="ara-pots" data-reptes="3c 6c 7b 7c"></p>
       </section>
 
 
@@ -180,19 +192,21 @@ P=(0,3)"
   </main>
 </div>
 
-<script src="glossari-data.js"></script>
-<script src="glossari-exemples.js"></script>
-<script src="geovalidator.js"></script>
-<script src="validators.js"></script>
-<script src="progress.js"></script>
-<script src="capitols.js"></script>
+<script src="glossari-data.js?v=88daaa9e"></script>
+<script src="glossari-exemples.js?v=88daaa9e"></script>
+<script src="geovalidator.js?v=88daaa9e"></script>
+<script src="validators.js?v=88daaa9e"></script>
+<script src="progress.js?v=88daaa9e"></script>
+<script src="reptes-data.js?v=88daaa9e"></script>
+<script src="ordres.js?v=88daaa9e"></script>
+<script src="construccio.js?v=88daaa9e"></script>
+<script src="capitols.js?v=88daaa9e"></script>
+<script src="../footer.js?v=88daaa9e"></script>
 <script>
-  injectCursLogo();
   renderSidebar(6);
   renderSimuladors();
   initSidebarToggle();
 </script>
 
-<script src="../footer.js"></script>
 </body>
 </html>

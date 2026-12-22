@@ -1,0 +1,36 @@
+# Redireccions de Cloudflare Pages: «adreça antiga  adreça nova  codi». S'apliquen abans
+# de buscar el fitxer. Les línies que comencen amb # són comentaris.
+
+# Reptes de la numeració antiga (fins a l'11/11/2026) que són a la graella, amb la mateixa
+# feina: les mateixes parelles que _REPTES_REANOMENATS, a curs/capitols.js.
+/curs/repte-3        /curs/repte-3a  301
+/curs/repte-3.html   /curs/repte-3a  301
+/curs/repte-5        /curs/repte-2a  301
+/curs/repte-5.html   /curs/repte-2a  301
+/curs/repte-8        /curs/repte-7a  301
+/curs/repte-8.html   /curs/repte-7a  301
+/curs/repte-9        /curs/repte-5b  301
+/curs/repte-9.html   /curs/repte-5b  301
+
+# Els altres reptes antics ja no hi són: a l'índex.
+/curs/repte-1        /curs/  301
+/curs/repte-1.html   /curs/  301
+/curs/repte-2        /curs/  301
+/curs/repte-2.html   /curs/  301
+/curs/repte-4        /curs/  301
+/curs/repte-4.html   /curs/  301
+/curs/repte-6        /curs/  301
+/curs/repte-6.html   /curs/  301
+/curs/repte-7        /curs/  301
+/curs/repte-7.html   /curs/  301
+/curs/repte-10       /curs/  301
+/curs/repte-10.html  /curs/  301
+
+# Documents interns: són al repositori, i no s'han de llegir des del web.
+/README.md                 /  302
+/CLAUDE.md                 /  302
+/HANDOUT.md                /  302
+/TODO.md                   /  302
+/HISTORY.md                /  302
+/REPTES_SPECIFICATION.md   /  302
+/tools/README.md           /  302
